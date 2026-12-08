@@ -67,7 +67,6 @@ export function BookingSection() {
         params.set("roomName", selectedRoomName);
         params.set("quartoNome", selectedRoomName);
       }
-      // Enter directly to Step 3 with the room and dates locked in (zero re-entries)
       params.set("step", "3");
       params.set("etapa", "3");
     } else {
@@ -86,54 +85,53 @@ export function BookingSection() {
       id="secao-reservas"
       className="relative pt-4 sm:pt-8 lg:pt-10 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden"
     >
-      {/* Warm ambient glows */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[960px] h-[960px] bg-[radial-gradient(circle,rgba(194,157,89,0.1)_0%,transparent_70%)] pointer-events-none" />
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[960px] h-[960px] bg-[radial-gradient(circle,rgba(194,157,89,0.1)_0%,transparent_70%)] pointer-events-none"
+        aria-hidden="true"
+      />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 px-2">
-          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 border border-[#C29D59]/40 text-[#E6C994] text-xs font-semibold tracking-wider uppercase mb-3 shadow-xs backdrop-blur-md">
-            <span>Seu Retiro Particular no Sana</span>
+          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.10] text-[#E6C994] font-mono text-[11px] font-medium tracking-[0.2em] uppercase mb-3 shadow-xs backdrop-blur-md">
+            <span>[ 08 / RESERVA DIRETA OFICIAL ]</span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-white leading-[1.08]">
             Planeje seus dias de{" "}
             <span className="italic font-normal text-[#E6C994]">
               paz e romance na serra.
             </span>
           </h2>
 
-          <p className="mt-2 text-zinc-300 text-[15px] sm:text-base font-light leading-relaxed max-w-[56ch] mx-auto">
+          <p className="mt-2.5 text-zinc-300 text-[15px] sm:text-base font-light leading-relaxed max-w-[56ch] mx-auto">
             Consulte a disponibilidade ao vivo, escolha seu chalé e garanta sua reserva direta com confirmação imediata, café da roça incluso e todos os mimos da pousada.
           </p>
         </div>
 
-        {/* Luxury App-Style Container Frame — Direct Booking Engine Target */}
+        {/* Specular App-Style Console Frame */}
         <div
           id="reservas"
-          className="scroll-mt-20 sm:scroll-mt-24 rounded-[2rem] sm:rounded-[2.2rem] p-2 sm:p-3 bg-[#050B07]/90 border border-[#C29D59]/35 shadow-[0_25px_60px_rgba(0,0,0,0.7)] backdrop-blur-2xl overflow-hidden transition-all duration-300"
+          className="obsidian-surface specular-beam scroll-mt-20 sm:scroll-mt-24 rounded-[2rem] sm:rounded-[2.2rem] p-2 sm:p-3 backdrop-blur-2xl overflow-hidden border border-white/[0.10]"
         >
           {/* App Chrome Top Bar */}
-          <div className="rounded-t-2xl px-2.5 sm:px-4 py-2 sm:py-3 bg-[#0A140F] border-b border-white/10 flex items-center justify-between gap-2">
-            {/* Left: Window Dots & Status */}
+          <div className="rounded-t-2xl px-2.5 sm:px-4 py-2 sm:py-3 bg-[#0A140F] border-b border-white/[0.08] flex items-center justify-between gap-2">
             <div className="hidden sm:flex items-center gap-3 shrink-0">
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#C29D59]/80 inline-block" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white/15 inline-block" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white/15 inline-block" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C29D59]/75 inline-block" />
               </div>
 
-              {/* Secure App Address Chip */}
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] text-zinc-300 font-mono">
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.08] text-[11px] text-zinc-300 font-mono">
                 <Lock className="w-3 h-3 text-[#C29D59]" />
                 <span>simplereservas.app/{TENANT_SLUG}</span>
               </div>
             </div>
 
-            {/* Center: Live Status Indicator or Synchronized Filter */}
-            <div className="min-w-0 flex-1 sm:flex-none flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-[#1B3B2B] border border-[#C29D59]/35 text-[#E6C994] text-[11px] sm:text-xs font-semibold">
+            <div className="min-w-0 flex-1 sm:flex-none flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-[#1B3B2B] border border-white/[0.10] text-[#E6C994] text-[11px] sm:text-xs font-semibold">
               <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C29D59] opacity-75" />
+                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-[#C29D59] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C29D59]" />
               </span>
               <span className="truncate">
@@ -141,13 +139,12 @@ export function BookingSection() {
               </span>
             </div>
 
-            {/* Right: Actions (Reload & Expand Fullscreen) */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={handleReload}
                 disabled={isLoading}
-                className="min-h-[38px] min-w-[38px] sm:min-h-[40px] sm:min-w-[40px] px-2 sm:px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] active:scale-95 text-zinc-300 hover:text-white border border-white/10 transition-all text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="min-h-[38px] min-w-[38px] sm:min-h-[40px] sm:min-w-[40px] px-2 sm:px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] active:scale-[0.97] text-zinc-300 hover:text-white border border-white/[0.10] transition-[transform,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                 title="Recarregar calendário"
                 aria-label="Recarregar calendário"
               >
@@ -160,7 +157,7 @@ export function BookingSection() {
               <button
                 type="button"
                 onClick={() => openBooking()}
-                className="min-h-[38px] min-w-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 py-2 rounded-xl bg-[#C29D59]/20 hover:bg-[#C29D59]/30 active:scale-95 text-[#E6C994] hover:text-white border border-[#C29D59]/40 transition-all text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+                className="min-h-[38px] min-w-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 py-2 rounded-xl bg-[#C29D59]/15 hover:bg-[#C29D59]/25 active:scale-[0.97] text-[#E6C994] hover:text-white border border-[#C29D59]/35 transition-[transform,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                 title="Abrir em tela cheia"
                 aria-label="Abrir em tela cheia"
               >
@@ -170,7 +167,7 @@ export function BookingSection() {
             </div>
           </div>
 
-          {/* Iframe Viewport Canvas with Skeleton */}
+          {/* Iframe Viewport Canvas */}
           <div className="relative w-full h-[760px] sm:h-[820px] lg:h-[860px] bg-[#050B07] rounded-b-2xl overflow-hidden">
             {isLoading && (
               <BookingSkeleton message="Conectando ao Motor de Reservas Oficial..." />
@@ -179,7 +176,7 @@ export function BookingSection() {
             <iframe
               key={`booking-embed-${reloadKey}-${embedUrl}`}
               src={embedUrl}
-              className={`w-full h-full border-none transition-opacity duration-500 ${
+              className={`w-full h-full border-none transition-opacity duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
                 isLoading ? "opacity-0" : "opacity-100"
               }`}
               style={{
@@ -193,7 +190,7 @@ export function BookingSection() {
           </div>
 
           {/* Mobile Helper Tap Strip */}
-          <div className="sm:hidden flex items-center justify-between px-3.5 py-2 bg-[#0A140F] border-t border-white/5 text-xs text-zinc-400">
+          <div className="sm:hidden flex items-center justify-between px-3.5 py-2 bg-[#0A140F] border-t border-white/[0.06] text-xs text-zinc-400">
             <div className="flex items-center gap-1.5 text-zinc-300">
               <Smartphone className="w-4 h-4 text-[#C29D59]" />
               <span>Motor Seguro Celular</span>
@@ -201,7 +198,7 @@ export function BookingSection() {
             <button
               type="button"
               onClick={() => openBooking()}
-              className="min-h-[40px] px-2 text-[#E6C994] font-semibold hover:underline flex items-center gap-1.5 text-xs cursor-pointer"
+              className="min-h-[40px] px-2 text-[#E6C994] font-semibold hover:underline flex items-center gap-1.5 text-xs cursor-pointer active:scale-[0.97] pressable"
             >
               <span>Expandir tela</span>
               <Maximize2 className="w-3.5 h-3.5" />
@@ -209,12 +206,12 @@ export function BookingSection() {
           </div>
         </div>
 
-        {/* Quick Links & WhatsApp Support — 48px height touch targets */}
+        {/* Quick Links & WhatsApp Support */}
         <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm">
           <button
             type="button"
             onClick={() => openBooking()}
-            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0A140F]/85 hover:bg-[#14221A] text-white border border-white/20 transition-all font-semibold cursor-pointer shadow-sm active:scale-95 backdrop-blur-md"
+            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0A140F]/85 hover:bg-[#14221A] text-white border border-white/[0.14] hover-btn-scale font-semibold cursor-pointer shadow-sm active:scale-[0.97] backdrop-blur-md"
           >
             <span>Abrir motor em tela cheia</span>
             <ExternalLink className="w-4 h-4 text-[#C29D59]" />
@@ -224,10 +221,10 @@ export function BookingSection() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#1B3B2B] hover:bg-[#234B37] text-white border border-[#C29D59]/45 hover:border-[#C29D59]/80 transition-all font-semibold group active:scale-95 shadow-[0_10px_25px_rgba(20,34,26,0.3)]"
+            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#1B3B2B] hover:bg-[#234B37] text-white border border-white/[0.14] hover:border-[#C29D59]/60 hover-btn-scale font-semibold group active:scale-[0.97] shadow-[0_10px_25px_rgba(20,34,26,0.3)]"
             title="Falar com a recepção no WhatsApp"
           >
-            <WhatsAppIcon className="w-4 h-4 text-[#E6C994] group-hover:scale-110 transition-transform" />
+            <WhatsAppIcon className="w-4 h-4 text-[#E6C994]" />
             <span>Atendimento Concierge no WhatsApp</span>
           </a>
         </div>

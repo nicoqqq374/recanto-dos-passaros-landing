@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import type { Room } from "@/data/rooms";
+import Link from "next/link";
+import { slugifyRoomName, type Room } from "@/data/rooms";
 import { Users, BedDouble, Check, Calendar, ChevronLeft, ChevronRight, Eye } from "lucide-react";
 import { useBooking } from "@/context/booking-context";
 import { RoomDetailModal } from "@/components/ui/room-detail-modal";
@@ -88,12 +89,27 @@ function RoomCard({ room, onSelect, onBook }: RoomCardProps) {
             <div>
               {room.price > 0 ? (
                 <div>
-                  <span className="text-[10px] text-zinc-400 uppercase tracking-wider block font-semibold">Diária a partir de</span>
+                  <span className="text-[10px] text-zinc-400 uppercase tracking-wider block font-semibold">
+                    {room.quote?.activePackageName
+                      ? `Pacote ${room.quote.activePackageName}`
+                      : room.quote?.hasWeekendPricing && room.quote?.touchesWeekend
+                        ? "Tarifa Fim de Semana"
+                        : room.quote
+                          ? "Diária p/ suas datas"
+                          : "Diária a partir de"}
+                  </span>
                   <div className="flex items-baseline gap-1">
                     <span className="text-xs text-[#E6C994] font-bold">R$</span>
-                    <span className="text-2xl font-extrabold text-white tracking-tight">{room.price}</span>
+                    <span className="text-2xl font-extrabold text-white tracking-tight">
+                      {room.price.toLocaleString("pt-BR")}
+                    </span>
                     <span className="text-xs text-zinc-400 font-normal">/noite</span>
                   </div>
+                  {room.quote && (
+                    <span className="text-[11px] text-[#E6C994]/90 font-medium block mt-0.5">
+                      Total ({room.quote.nights} {room.quote.nights === 1 ? "noite" : "noites"}): R$ {room.quote.totalAmount.toLocaleString("pt-BR")}
+                    </span>
+                  )}
                 </div>
               ) : (
                 <div>
@@ -103,15 +119,14 @@ function RoomCard({ room, onSelect, onBook }: RoomCardProps) {
               )}
             </div>
 
-            {/* Ver Fotos Button (>= 44px height) */}
-            <button
-              type="button"
-              onClick={() => onSelect(room)}
-              className="min-h-[44px] flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/20 active:scale-95 transition-all cursor-pointer border border-white/15"
+            {/* Ver Chalé Dedicated Page Link (>= 44px height) */}
+            <Link
+              href={`/chales/${slugifyRoomName(room.name)}`}
+              className="min-h-[44px] flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/20 active:scale-95 transition-all cursor-pointer border border-white/15 shrink-0"
             >
               <Eye className="w-3.5 h-3.5 text-[#C29D59]" />
-              <span>Ver Fotos</span>
-            </button>
+              <span>Ver Chalé</span>
+            </Link>
           </div>
 
           {/* Full-width High-Converting Reservar Button (>= 48px height) */}

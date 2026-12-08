@@ -31,9 +31,12 @@ export function QuickBookingBar() {
   const [checkOut, setCheckOut] = useState<string>(defaultCheckOut);
   const [selectedRoomId, setSelectedRoomId] = useState<string>(rooms[0]?.id || "");
   const [guests, setGuests] = useState<string>("2");
+  const didInitRef = useRef(false);
 
-  // Keep context in sync on mount
+  // Sync initial default filters once on mount (do not overwrite user-chosen dates on rooms refresh)
   useEffect(() => {
+    if (didInitRef.current) return;
+    didInitRef.current = true;
     const defaultRoom = rooms[0];
     setFilters({
       checkIn: defaultCheckIn,
@@ -241,10 +244,15 @@ export function QuickBookingBar() {
                           <Check className="w-4 h-4 text-[#C29D59] shrink-0" />
                         )}
                       </div>
-                      <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 mt-0.5">
+                      <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 mt-0.5 flex-wrap">
                         <span className="text-[#E6C994] font-semibold">
-                          R$ {room.price}/noite
+                          R$ {room.price.toLocaleString("pt-BR")}/noite
                         </span>
+                        {room.quote && (
+                          <span className="text-zinc-300">
+                            (Total R$ {room.quote.totalAmount.toLocaleString("pt-BR")})
+                          </span>
+                        )}
                         <span>•</span>
                         <span>{room.capacity} {room.capacity > 1 ? "hóspedes" : "hóspede"}</span>
                       </div>

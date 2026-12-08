@@ -14,6 +14,8 @@ import {
   Wifi,
   Star,
   ExternalLink,
+  Map,
+  Satellite,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
@@ -30,7 +32,6 @@ export function LocationSection() {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  // Official Google Maps Embed with exact hex Place ID 0x97c0f5dbf00e93:0x40f34c550278aa0f
   const mapEmbedUrl =
     mapMode === "satellite"
       ? "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14742.0!2d-42.1946578!3d-22.3408868!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x97c0f5dbf00e93%3A0x40f34c550278aa0f!2srecanto%20dos%20passaros%20sana!5e1!3m2!1spt-BR!2sbr"
@@ -81,29 +82,34 @@ export function LocationSection() {
       id="localizacao"
       className="relative py-12 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden"
     >
-      {/* Warm ambient glows for comfortable visual depth */}
-      <div className="absolute top-1/4 -right-16 w-[800px] h-[800px] bg-[radial-gradient(circle,rgba(194,157,89,0.1)_0%,transparent_70%)] pointer-events-none" />
-      <div className="absolute bottom-1/4 -left-16 w-[740px] h-[740px] bg-[radial-gradient(circle,rgba(27,59,43,0.1)_0%,transparent_70%)] pointer-events-none" />
+      <div
+        className="absolute top-1/4 -right-16 w-[800px] h-[800px] bg-[radial-gradient(circle,rgba(194,157,89,0.1)_0%,transparent_70%)] pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute bottom-1/4 -left-16 w-[740px] h-[740px] bg-[radial-gradient(circle,rgba(27,59,43,0.1)_0%,transparent_70%)] pointer-events-none"
+        aria-hidden="true"
+      />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-10 sm:mb-14 text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#C29D59]/40 text-[#E6C994] text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4 shadow-sm backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.10] text-[#E6C994] font-mono text-[11px] font-medium tracking-[0.2em] uppercase mb-3 sm:mb-4 shadow-sm backdrop-blur-md">
             <MapPin className="w-3.5 h-3.5 text-[#C29D59]" />
-            <span>Localização Oficial no Google Maps • Sana, RJ</span>
+            <span>[ 12 / LOCALIZAÇÃO OFICIAL · SANA, RJ ]</span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-white leading-[1.08]">
             Do centrinho histórico ao refúgio{" "}
             <span className="italic font-normal text-[#E6C994]">na serra</span>
           </h2>
 
-          <p className="mt-3.5 text-zinc-300 text-[15px] sm:text-base font-light leading-relaxed max-w-[62ch]">
+          <p className="mt-3.5 text-zinc-300 text-[15px] sm:text-base font-light leading-relaxed max-w-[60ch]">
             Localizada no Vale de Boa Sorte, a apenas 2 km da praça central do Sana. O equilíbrio ideal entre privacidade à beira do rio cristalino e acesso rápido às cachoeiras e restaurantes da serra.
           </p>
 
           {/* Google Ratings Pill */}
-          <div className="mt-4 inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#0A140F]/90 border border-[#C29D59]/40 text-xs shadow-md backdrop-blur-md">
+          <div className="mt-4 inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-2xl obsidian-surface text-xs backdrop-blur-md tabular-nums">
             <div className="flex items-center gap-1 text-[#E6C994]">
               <Star className="w-4 h-4 fill-[#C29D59] text-[#C29D59]" />
               <strong className="text-white font-bold text-sm">4.6</strong>
@@ -114,34 +120,33 @@ export function LocationSection() {
               <strong className="text-[#E6C994]">191+ avaliações reais</strong> no Google Maps
             </span>
             <span className="w-px h-3.5 bg-white/15" />
-            <span className="text-emerald-400 font-semibold flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse motion-reduce:animate-none" />
               Ponto Verificado
             </span>
           </div>
         </div>
 
-        {/* 4 Distance Bento Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 mb-10 sm:mb-14 text-left">
+        {/* Swiss gap-px 4-Column Hairline Distance Bar */}
+        <div className="rounded-[1.8rem] sm:rounded-[2.2rem] overflow-hidden border border-white/[0.08] bg-white/[0.08] grid grid-cols-2 lg:grid-cols-4 gap-px mb-10 sm:mb-14 text-left shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
           {distances.map((item, idx) => {
             const IconComponent = item.icon;
             return (
               <div
                 key={idx}
-                className="relative p-5 sm:p-7 rounded-[1.8rem] sm:rounded-[2.2rem] bg-gradient-to-b from-[#0A140F]/90 via-[#0A140F]/80 to-[#050B07]/90 border border-[#C29D59]/30 hover:border-[#C29D59]/60 shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:shadow-[0_25px_50px_rgba(194,157,89,0.18)] hover:-translate-y-1 transition-all duration-400 group backdrop-blur-xl flex flex-col justify-between"
+                className="relative p-5 sm:p-7 bg-[#070E0A] hover:bg-[#0B1610] transition-colors duration-200 group flex flex-col justify-between"
               >
-                {/* Micro accent top bar */}
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#C29D59]/15 border border-[#C29D59]/30 flex items-center justify-center text-[#E6C994] group-hover:scale-110 group-hover:bg-[#C29D59] group-hover:text-[#050B07] transition-all duration-300 shadow-sm shrink-0">
+                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#C29D59]/10 border border-white/[0.08] flex items-center justify-center text-[#E6C994] shrink-0">
                     <IconComponent className="w-5 h-5" />
                   </div>
-                  <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#1B3B2B]/60 text-[11px] font-bold text-[#E6C994] shrink-0 border border-[#C29D59]/30 shadow-xs">
+                  <span className="px-2.5 sm:px-3 py-1 rounded-full bg-white/[0.04] font-mono text-[10px] font-medium text-[#E6C994] shrink-0 border border-white/[0.08] tabular-nums">
                     {item.time}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-2xl sm:text-3xl font-serif font-bold text-white block tracking-tight">
+                  <span className="text-2xl sm:text-3xl font-serif font-bold text-white block tracking-tight tabular-nums">
                     {item.distance}
                   </span>
                   <span className="text-xs sm:text-sm font-bold text-[#E6C994] block mt-1">
@@ -161,14 +166,14 @@ export function LocationSection() {
           {/* Left Column: Route Guide & Direct GPS */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
             {/* 1. Endereço Oficial Card */}
-            <div className="p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-b from-[#0A140F]/90 via-[#0A140F]/85 to-[#050B07]/90 border border-[#C29D59]/35 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-2xl">
-              <div className="flex items-center justify-between gap-3 pb-5 border-b border-white/10">
+            <div className="obsidian-surface p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] backdrop-blur-2xl">
+              <div className="flex items-center justify-between gap-3 pb-5 border-b border-white/[0.08]">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#C29D59]/15 border border-[#C29D59]/30 flex items-center justify-center text-[#E6C994] shrink-0 shadow-inner">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#C29D59]/10 border border-white/[0.08] flex items-center justify-center text-[#E6C994] shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#E6C994] block">
+                    <span className="font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#E6C994] block">
                       Endereço Oficial Cadastrado
                     </span>
                     <span className="text-xs sm:text-sm text-zinc-300 font-medium block truncate">
@@ -180,7 +185,7 @@ export function LocationSection() {
                 <button
                   type="button"
                   onClick={handleCopyAddress}
-                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#0A140F] hover:bg-white/10 border border-[#C29D59]/40 text-[#E6C994] transition-all text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0 shadow-sm active:scale-95"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#0A140F] hover:bg-white/[0.08] border border-white/[0.12] text-[#E6C994] transition-[transform,background-color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0 shadow-sm active:scale-[0.97]"
                   title="Copiar endereço completo"
                 >
                   {copied ? (
@@ -197,39 +202,37 @@ export function LocationSection() {
                 </button>
               </div>
 
-              {/* Full-width address info */}
               <div className="pt-5 space-y-3">
                 <div>
                   <h3 className="text-lg sm:text-xl font-serif font-bold text-white tracking-tight">
                     Estrada Principal do Sana, s/n (Boa Sorte)
                   </h3>
-                  <p className="text-sm text-zinc-300 mt-0.5 font-light">
+                  <p className="text-sm text-zinc-300 mt-0.5 font-light tabular-nums">
                     Arraial do Sana, Macaé — RJ, CEP 27995-000
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/50 border border-white/10 text-xs text-zinc-300">
+                <div className="flex flex-wrap items-center gap-2 pt-1 tabular-nums">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/50 border border-white/[0.08] text-xs text-zinc-300">
                     <Compass className="w-3.5 h-3.5 text-[#C29D59] shrink-0" />
                     <span>
                       GPS:{" "}
-                      <strong className="text-[#E6C994] font-mono font-bold">
+                      <strong className="text-[#E6C994] font-mono font-semibold">
                         -22.340887, -42.194658
                       </strong>
                     </span>
                   </div>
 
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 border border-white/10 text-xs text-zinc-300 font-mono">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 border border-white/[0.08] text-xs text-zinc-300 font-mono">
                     <span className="text-[#C29D59] font-bold">Plus Code:</span>
                     <strong className="text-white">MR54+J4 Sana</strong>
                   </div>
                 </div>
               </div>
 
-              {/* Reference note — Full width on mobile to avoid narrow squashed text */}
-              <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2.5 text-xs sm:text-sm text-zinc-300">
+              <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-2.5 text-xs sm:text-sm text-zinc-300">
                 <span className="text-[#E6C994] font-bold shrink-0 inline-flex items-center gap-1.5">
-                  <span>📌</span>
+                  <MapPin className="w-3.5 h-3.5 text-[#C29D59]" />
                   <span>Referência local:</span>
                 </span>
                 <p className="leading-relaxed font-light text-zinc-300">
@@ -239,13 +242,13 @@ export function LocationSection() {
             </div>
 
             {/* 2. Roteiro Passo a Passo */}
-            <div className="p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-b from-[#0A140F]/90 via-[#0A140F]/85 to-[#050B07]/90 border border-[#C29D59]/35 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-2xl">
+            <div className="obsidian-surface p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] backdrop-blur-2xl">
               <div className="flex items-center gap-3.5 mb-6">
-                <div className="w-11 h-11 rounded-2xl bg-[#C29D59]/15 border border-[#C29D59]/30 flex items-center justify-center text-[#E6C994] shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-[#C29D59]/10 border border-white/[0.08] flex items-center justify-center text-[#E6C994] shrink-0">
                   <Navigation className="w-5 h-5 text-[#C29D59]" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#E6C994]">
+                  <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#E6C994]">
                     Roteiro de Viagem
                   </h4>
                   <p className="text-base sm:text-lg font-serif font-bold text-white">
@@ -256,7 +259,7 @@ export function LocationSection() {
 
               <div className="relative pl-8 space-y-5 before:absolute before:left-3.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-[#C29D59] before:via-[#1B3B2B] before:to-transparent">
                 <div className="relative">
-                  <div className="absolute -left-8 top-0.5 w-7 h-7 rounded-full bg-[#1B3B2B] text-[#E6C994] font-serif font-bold text-xs flex items-center justify-center shadow-md border-2 border-[#C29D59]/40">
+                  <div className="absolute -left-8 top-0.5 w-7 h-7 rounded-full bg-[#1B3B2B] text-[#E6C994] font-mono font-bold text-xs tabular-nums flex items-center justify-center shadow-md border border-[#C29D59]/40">
                     01
                   </div>
                   <div>
@@ -270,7 +273,7 @@ export function LocationSection() {
                 </div>
 
                 <div className="relative">
-                  <div className="absolute -left-8 top-0.5 w-7 h-7 rounded-full bg-[#1B3B2B] text-[#E6C994] font-serif font-bold text-xs flex items-center justify-center shadow-md border-2 border-[#C29D59]/40">
+                  <div className="absolute -left-8 top-0.5 w-7 h-7 rounded-full bg-[#1B3B2B] text-[#E6C994] font-mono font-bold text-xs tabular-nums flex items-center justify-center shadow-md border border-[#C29D59]/40">
                     02
                   </div>
                   <div>
@@ -284,7 +287,7 @@ export function LocationSection() {
                 </div>
 
                 <div className="relative">
-                  <div className="absolute -left-8 top-0.5 w-7 h-7 rounded-full bg-[#C29D59] text-[#050B07] font-serif font-bold text-xs flex items-center justify-center shadow-md border-2 border-white/40">
+                  <div className="absolute -left-8 top-0.5 w-7 h-7 rounded-full bg-[#C29D59] text-[#050B07] font-mono font-bold text-xs tabular-nums flex items-center justify-center shadow-md border border-white/30">
                     03
                   </div>
                   <div>
@@ -298,7 +301,7 @@ export function LocationSection() {
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/10 flex items-center gap-3 p-3.5 rounded-2xl bg-black/40 border border-white/10">
+              <div className="mt-6 flex items-center gap-3 p-3.5 rounded-2xl bg-black/40 border border-white/[0.08]">
                 <Wifi className="w-4 h-4 text-[#C29D59] shrink-0" />
                 <p className="text-xs sm:text-sm text-zinc-300 leading-snug font-light">
                   <strong className="text-white font-semibold">Dica de Viagem:</strong> Baixe o mapa offline antes de subir a serra. Na pousada temos Wi-Fi de alta velocidade liberado em todos os chalés.
@@ -306,35 +309,35 @@ export function LocationSection() {
               </div>
             </div>
 
-            {/* Action buttons — 48px touch targets */}
+            {/* Action buttons */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               <a
                 href={GOOGLE_MAPS_OFFICIAL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#C29D59] hover:bg-[#D4AF67] text-[#050B07] font-bold text-xs sm:text-sm shadow-lg transition-all active:scale-95 text-center group"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#C29D59] hover:bg-[#D4AF67] text-[#050B07] font-bold text-xs sm:text-sm shadow-lg hover-btn-scale active:scale-[0.97] text-center group"
               >
                 <Navigation className="w-4 h-4 text-[#050B07]" />
                 <span>Google Maps</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" />
+                <ExternalLink className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-150" />
               </a>
 
               <a
                 href={WAZE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white border border-[#C29D59]/40 font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95 text-center group"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] text-white border border-white/[0.14] font-semibold text-xs sm:text-sm shadow-md hover-btn-scale active:scale-[0.97] text-center group"
               >
                 <Compass className="w-4 h-4 text-[#E6C994]" />
                 <span>Abrir no Waze</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" />
+                <ExternalLink className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity duration-150" />
               </a>
 
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#1B3B2B] hover:bg-[#234B37] text-white border border-[#C29D59]/40 font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95 text-center"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#1B3B2B] hover:bg-[#234B37] text-white border border-white/[0.14] font-semibold text-xs sm:text-sm shadow-md hover-btn-scale active:scale-[0.97] text-center"
               >
                 <WhatsAppIcon className="w-4 h-4 text-[#E6C994]" />
                 <span>Rota no WhatsApp</span>
@@ -344,41 +347,40 @@ export function LocationSection() {
 
           {/* Right Column: Interactive Map Experience */}
           <div className="lg:col-span-6 flex flex-col">
-            <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden border border-[#C29D59]/35 shadow-[0_25px_60px_rgba(0,0,0,0.6)] bg-[#07100A] flex-1 flex flex-col h-[460px] sm:h-[520px] lg:h-full lg:min-h-[580px]">
-              
-              {/* App Chrome Top Header Bar — Integrated Clean Map View Mode Switcher */}
-              <div className="px-3.5 sm:px-4 py-2 sm:py-2.5 bg-[#0A140F] border-b border-white/10 flex items-center justify-between gap-2 z-10 shrink-0">
+            <div className="obsidian-surface specular-beam relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden border border-white/[0.10] flex-1 flex flex-col h-[460px] sm:h-[520px] lg:h-full lg:min-h-[580px]">
+              {/* App Chrome Top Header Bar */}
+              <div className="px-3.5 sm:px-4 py-2 sm:py-2.5 bg-[#0A140F] border-b border-white/[0.08] flex items-center justify-between gap-2 z-10 shrink-0">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                  <span className="text-xs font-semibold text-[#E6C994] truncate">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse motion-reduce:animate-none shrink-0" />
+                  <span className="font-mono text-[11px] font-medium text-[#E6C994] truncate">
                     GPS Interativo • Sana, RJ
                   </span>
                 </div>
 
-                {/* Segmented Switcher (Compact, No Collisions) */}
-                <div className="flex items-center gap-1 p-0.5 rounded-xl bg-white/[0.06] border border-white/10 shrink-0 shadow-inner">
+                {/* Segmented Switcher */}
+                <div className="flex items-center gap-1 p-0.5 rounded-xl bg-white/[0.05] border border-white/[0.08] shrink-0 shadow-inner">
                   <button
                     type="button"
                     onClick={() => setMapMode("standard")}
-                    className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer active:scale-95 flex items-center gap-1 ${
+                    className={`min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold transition-[transform,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer active:scale-[0.97] flex items-center gap-1.5 ${
                       mapMode === "standard"
                         ? "bg-[#C29D59] text-[#050B07] shadow-xs"
                         : "text-zinc-300 hover:text-white"
                     }`}
                   >
-                    <span>🗺️</span>
+                    <Map className="w-3.5 h-3.5" />
                     <span>Mapa</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setMapMode("satellite")}
-                    className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer active:scale-95 flex items-center gap-1 ${
+                    className={`min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold transition-[transform,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer active:scale-[0.97] flex items-center gap-1.5 ${
                       mapMode === "satellite"
                         ? "bg-[#C29D59] text-[#050B07] shadow-xs"
                         : "text-zinc-300 hover:text-white"
                     }`}
                   >
-                    <span>🛰️</span>
+                    <Satellite className="w-3.5 h-3.5" />
                     <span>Satélite</span>
                   </button>
                 </div>
@@ -399,15 +401,15 @@ export function LocationSection() {
                 />
               </div>
 
-              {/* Bottom HUD Bar — Compact Frosted Glass Footer */}
-              <div className="p-3.5 sm:p-4 bg-gradient-to-r from-[#0A140F]/95 via-[#0A140F]/90 to-[#050B07]/95 backdrop-blur-xl border-t border-[#C29D59]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 shrink-0">
+              {/* Bottom HUD Bar */}
+              <div className="p-3.5 sm:p-4 bg-[#0A140F]/95 backdrop-blur-xl border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 shrink-0">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#C29D59] animate-pulse shrink-0" />
+                    <span className="w-2 h-2 rounded-full bg-[#C29D59] shrink-0" />
                     <span className="text-xs sm:text-sm font-serif font-bold text-white truncate block">
                       Pousada Recanto dos Pássaros
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-[#1B3B2B] text-[10px] font-bold text-[#E6C994] border border-[#C29D59]/30 shrink-0">
+                    <span className="px-2 py-0.5 rounded-full bg-[#1B3B2B] font-mono text-[10px] font-semibold text-[#E6C994] border border-white/[0.10] shrink-0 tabular-nums">
                       ★ 4.6 no Google
                     </span>
                   </div>
@@ -420,7 +422,7 @@ export function LocationSection() {
                   href={GOOGLE_MAPS_OFFICIAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto min-h-[38px] px-4 py-2 rounded-full bg-[#C29D59] hover:bg-[#D4AF67] text-[#050B07] text-xs font-bold shadow-md transition-all flex items-center justify-center gap-1.5 shrink-0 active:scale-95"
+                  className="w-full sm:w-auto min-h-[40px] px-4 py-2 rounded-full bg-[#C29D59] hover:bg-[#D4AF67] text-[#050B07] text-xs font-bold shadow-md hover-btn-scale flex items-center justify-center gap-1.5 shrink-0 active:scale-[0.97]"
                 >
                   <Navigation className="w-3.5 h-3.5 text-[#050B07]" />
                   <span>Traçar Rota Oficial</span>

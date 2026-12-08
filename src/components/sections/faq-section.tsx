@@ -1,13 +1,7 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import {
-  HelpCircle,
-  ChevronLeft,
-  ChevronRight,
-  CheckCircle2,
-  MessageCircle,
-} from "lucide-react";
+import React, { useState } from "react";
+import { HelpCircle, Plus, MessageCircle } from "lucide-react";
 
 interface FAQItem {
   question: string;
@@ -18,7 +12,7 @@ interface FAQItem {
 
 export function FaqSection() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
-  const carouselRef = useRef<HTMLDivElement>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs: FAQItem[] = [
     {
@@ -153,163 +147,146 @@ export function FaqSection() {
           return cat?.match?.includes(faq.category);
         });
 
-  const scrollPrev = () => {
-    if (carouselRef.current) {
-      const cardWidth = carouselRef.current.clientWidth * 0.85;
-      carouselRef.current.scrollBy({ left: -cardWidth, behavior: "smooth" });
-    }
-  };
-
-  const scrollNext = () => {
-    if (carouselRef.current) {
-      const cardWidth = carouselRef.current.clientWidth * 0.85;
-      carouselRef.current.scrollBy({ left: cardWidth, behavior: "smooth" });
-    }
-  };
-
   const WHATSAPP_URL =
     "https://wa.me/5522981054265?text=Ol%C3%A1%2C+tenho+uma+d%C3%BAvida+sobre+a+Pousada+Recanto+dos+P%C3%A1ssaros";
 
   return (
     <section
       id="faq"
-      className="relative py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-transparent overflow-x-clip"
     >
-      {/* Warm ambient background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[960px] h-[960px] bg-[radial-gradient(circle,rgba(194,157,89,0.1)_0%,transparent_70%)] pointer-events-none" />
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[960px] h-[960px] bg-[radial-gradient(circle,rgba(194,157,89,0.1)_0%,transparent_70%)] pointer-events-none"
+        aria-hidden="true"
+      />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-6 text-left">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#C29D59]/40 text-[#E6C994] text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4 shadow-xs backdrop-blur-md">
-              <HelpCircle className="w-3.5 h-3.5 text-[#C29D59]" />
-              <span>Dúvidas Frequentes Oficiais • Booking.com</span>
-            </div>
-            <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-              Tudo para você planejar sua{" "}
-              <span className="italic font-normal text-[#E6C994]">
-                estadia com serenidade.
-              </span>
-            </h2>
-            <p className="mt-3 text-zinc-300 text-[15px] sm:text-base font-light leading-relaxed max-w-[60ch]">
-              Respostas claras, carinhosas e transparentes baseadas nas dúvidas reais dos hóspedes: horários de check-in, deck solário e rio privativo, café excepcional incluso, bilhar, ping-pong, estacionamento gratuito e nosso refúgio pet no Sana.
-            </p>
-          </div>
-
-          <div className="hidden md:flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={scrollPrev}
-              className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl bg-[#0A140F]/85 border border-[#C29D59]/40 hover:bg-[#C29D59] hover:text-[#050B07] text-[#E6C994] flex items-center justify-center transition-all shadow-md active:scale-95 cursor-pointer"
-              aria-label="FAQ anterior"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={scrollNext}
-              className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl bg-[#0A140F]/85 border border-[#C29D59]/40 hover:bg-[#C29D59] hover:text-[#050B07] text-[#E6C994] flex items-center justify-center transition-all shadow-md active:scale-95 cursor-pointer"
-              aria-label="Próximo FAQ"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Category Filter Tabs — Minimum 44px touch targets */}
-        <div className="flex items-center gap-2 mb-8 overflow-x-auto pb-2 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => {
-                setActiveFilter(cat.id);
-                if (carouselRef.current) {
-                  carouselRef.current.scrollTo({ left: 0, behavior: "smooth" });
-                }
-              }}
-              className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap active:scale-95 ${
-                activeFilter === cat.id
-                  ? "bg-[#C29D59] text-[#050B07] font-bold shadow-lg shadow-[#C29D59]/20"
-                  : "bg-[#0A140F]/80 text-zinc-300 hover:text-white border border-[#C29D59]/25 hover:border-[#C29D59]/60 backdrop-blur-md"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Horizontal Carousel */}
-        <div
-          ref={carouselRef}
-          className="flex gap-5 sm:gap-6 overflow-x-auto pb-4 sm:pb-6 snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0"
-        >
-          {filteredFaqs.map((faq, idx) => (
-            <div
-              key={idx}
-              className="w-[86vw] max-w-[380px] sm:w-[420px] sm:max-w-none shrink-0 snap-start p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.2rem] bg-gradient-to-b from-[#0A140F]/90 via-[#0A140F]/80 to-[#050B07]/90 border border-[#C29D59]/30 shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:shadow-[0_25px_50px_rgba(194,157,89,0.18)] hover:border-[#C29D59]/60 hover:-translate-y-1 transition-all duration-400 flex flex-col justify-between text-left backdrop-blur-xl"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="text-[11px] uppercase font-bold tracking-wider text-[#E6C994]">
-                    {faq.category}
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full bg-[#1B3B2B]/60 text-[11px] font-bold text-[#E6C994] border border-[#C29D59]/30 shadow-xs">
-                    {faq.tag}
-                  </span>
-                </div>
-
-                <h3 className="font-serif font-bold text-lg sm:text-xl text-white mb-3 leading-snug">
-                  {faq.question}
-                </h3>
-
-                <p className="text-zinc-300 text-sm sm:text-[15px] font-light leading-relaxed">
-                  {faq.answer}
-                </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Sticky Editorial Left Column */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6 text-left">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.10] text-[#E6C994] font-mono text-[11px] font-medium tracking-[0.2em] uppercase mb-3 sm:mb-4 shadow-xs backdrop-blur-md">
+                <HelpCircle className="w-3.5 h-3.5 text-[#C29D59]" />
+                <span>[ 11 / DÚVIDAS FREQUENTES ]</span>
               </div>
 
-              <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between">
-                <span className="text-xs text-zinc-400 flex items-center gap-1.5 font-medium">
-                  <CheckCircle2 className="w-4 h-4 text-[#C29D59]" />
-                  Dúvida resolvida
+              <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-white leading-[1.08]">
+                Tudo para você planejar sua{" "}
+                <span className="italic font-normal text-[#E6C994]">
+                  estadia com serenidade.
                 </span>
+              </h2>
 
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] px-3.5 py-2 -mr-2 rounded-xl text-xs sm:text-sm font-semibold text-[#E6C994] hover:text-white hover:bg-white/10 transition-colors inline-flex items-center gap-1.5 active:scale-95"
-                >
-                  <MessageCircle className="w-4 h-4 text-[#E6C994]" />
-                  <span>Falar no WhatsApp</span>
-                </a>
-              </div>
+              <p className="mt-3 text-zinc-300 text-[15px] sm:text-base font-light leading-relaxed max-w-[54ch]">
+                Respostas claras, carinhosas e transparentes baseadas nas dúvidas reais dos hóspedes no Booking.com.
+              </p>
             </div>
-          ))}
-        </div>
 
-        {/* Mobile Carousel Controls */}
-        <div className="flex md:hidden items-center justify-between mt-3 px-1">
-          <span className="text-xs text-zinc-300 font-medium">
-            Deslize para ver mais ({filteredFaqs.length} dúvidas)
-          </span>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={scrollPrev}
-              aria-label="Dúvida anterior"
-              className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-[#0A140F]/85 border border-[#C29D59]/40 flex items-center justify-center text-[#E6C994] hover:bg-[#C29D59] hover:text-[#050B07] active:scale-95 shadow-md cursor-pointer transition-all"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={scrollNext}
-              aria-label="Próxima dúvida"
-              className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-[#0A140F]/85 border border-[#C29D59]/40 flex items-center justify-center text-[#E6C994] hover:bg-[#C29D59] hover:text-[#050B07] active:scale-95 shadow-md cursor-pointer transition-all"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
+            {/* Category Filter Pills */}
+            <div className="flex flex-wrap items-center gap-2">
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveFilter(cat.id);
+                    setOpenIndex(0);
+                  }}
+                  className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold transition-[transform,background-color,border-color,color] duration-160 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer whitespace-nowrap active:scale-[0.97] ${
+                    activeFilter === cat.id
+                      ? "bg-[#C29D59] text-[#050B07] font-bold shadow-lg shadow-[#C29D59]/20"
+                      : "bg-[#0A140F]/80 text-zinc-300 hover:text-white border border-white/[0.10] hover:border-[#C29D59]/45 backdrop-blur-md"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Compact WhatsApp Concierge Plate */}
+            <div className="obsidian-surface rounded-2xl p-5 space-y-3 backdrop-blur-xl">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E6C994]">
+                  Concierge Direto
+                </span>
+                <span className="font-mono text-[10px] tabular-nums text-zinc-400">
+                  {String(filteredFaqs.length).padStart(2, "0")} respostas
+                </span>
+              </div>
+              <p className="text-sm text-zinc-300 font-light leading-relaxed">
+                Ainda ficou com alguma dúvida sobre datas, pet friendly ou Day Use? Fale diretamente com nossa recepção.
+              </p>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#1B3B2B] hover:bg-[#234B37] text-white border border-white/[0.12] hover:border-[#C29D59]/60 text-xs font-semibold inline-flex items-center justify-center gap-2 transition-[transform,background-color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]"
+              >
+                <MessageCircle className="w-4 h-4 text-[#E6C994]" />
+                <span>Tirar Dúvida no WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Hairline-Divided Smooth CSS Grid-Row Accordions */}
+          <div className="lg:col-span-7">
+            <div className="obsidian-surface rounded-[2rem] px-5 sm:px-8 py-2 divide-y divide-white/[0.08] backdrop-blur-2xl">
+              {filteredFaqs.map((faq, idx) => {
+                const isOpen = openIndex === idx;
+                const panelId = `faq-panel-${activeFilter}-${idx}`;
+                return (
+                  <div key={`${activeFilter}-${faq.question}`} className="py-4 sm:py-5">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenIndex(isOpen ? null : idx)}
+                      className="w-full min-h-[44px] flex items-start justify-between gap-4 text-left cursor-pointer group py-1"
+                    >
+                      <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                        <span className="font-mono text-xs font-medium tabular-nums text-[#C29D59] pt-1 shrink-0">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2 mb-1">
+                            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+                              {faq.category}
+                            </span>
+                            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/[0.05] text-[#E6C994] border border-white/[0.08] tabular-nums">
+                              {faq.tag}
+                            </span>
+                          </div>
+                          <h3 className="font-serif font-bold text-base sm:text-xl text-white group-hover:text-[#E6C994] transition-colors duration-200 leading-snug">
+                            {faq.question}
+                          </h3>
+                        </div>
+                      </div>
+
+                      <span
+                        className={`w-9 h-9 rounded-full border border-white/[0.10] bg-white/[0.04] flex items-center justify-center shrink-0 mt-1 text-[#E6C994] transition-[transform,background-color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                          isOpen ? "rotate-45 bg-[#C29D59]/15 border-[#C29D59]/40" : ""
+                        }`}
+                        aria-hidden="true"
+                      >
+                        <Plus className="w-4 h-4" />
+                      </span>
+                    </button>
+
+                    <div
+                      id={panelId}
+                      data-open={isOpen}
+                      className="accordion-grid"
+                    >
+                      <div className="accordion-inner">
+                        <p className="pt-3 pl-7 sm:pl-8 pr-2 text-zinc-300 text-sm sm:text-[15px] font-light leading-relaxed max-w-[62ch]">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

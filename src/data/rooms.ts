@@ -1,14 +1,46 @@
+export interface RoomQuote {
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  averageNightlyPrice: number;
+  totalAmount: number;
+  hasWeekendPricing: boolean;
+  touchesWeekend: boolean;
+  isSpecialPeriod: boolean;
+  activePackageName: string | null;
+  meetsMinNights: boolean;
+  minNightsRequired: number;
+  minNightsError: string | null;
+}
+
 export interface Room {
   id: string;
   name: string;
   type: 'suite' | 'cabana' | 'compartilhado' | 'camping';
   typeName: string;
   price: number;
+  basePrice?: number;
+  quote?: RoomQuote | null;
   capacity: number;
   features: string[];
   description: string;
   images: string[];
   badge?: string;
+}
+
+export function slugifyRoomName(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\bchalet\b/g, 'chale')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function findRoomBySlug(rooms: Room[], slug: string): Room | undefined {
+  const normalized = slugifyRoomName(decodeURIComponent(slug));
+  return rooms.find((room) => slugifyRoomName(room.name) === normalized || room.id === slug);
 }
 
 export const ROOMS_DATA: Room[] = [

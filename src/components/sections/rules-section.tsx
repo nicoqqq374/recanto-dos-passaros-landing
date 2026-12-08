@@ -105,17 +105,19 @@ export function RulesSection() {
       id="regras"
       className="relative py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden"
     >
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[960px] h-[960px] bg-[radial-gradient(circle,rgba(194,157,89,0.1)_0%,transparent_70%)] pointer-events-none" />
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[960px] h-[960px] bg-[radial-gradient(circle,rgba(194,157,89,0.1)_0%,transparent_70%)] pointer-events-none"
+        aria-hidden="true"
+      />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
-          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 border border-[#C29D59]/40 text-[#E6C994] text-xs font-semibold tracking-wider uppercase backdrop-blur-md shadow-xs">
-            <span>Pacto de Serenidade & Normas Oficiais</span>
+          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.10] text-[#E6C994] font-mono text-[11px] font-medium tracking-[0.2em] uppercase backdrop-blur-md shadow-xs">
+            <span>[ 10 / PACTO DE SERENIDADE ]</span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-white leading-[1.08]">
             Transparência total para uma estadia de{" "}
             <span className="italic font-normal text-[#E6C994]">
               paz absoluta.
@@ -127,41 +129,38 @@ export function RulesSection() {
           </p>
         </div>
 
-        {/* 4 Serene Value Cards with Visual Imagery */}
+        {/* 4 Serene Value Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-12 sm:mb-16">
           {sereneValues.map((rule, idx) => {
             const Icon = rule.icon;
             return (
               <div
                 key={idx}
-                className="rounded-[2rem] sm:rounded-[2.2rem] bg-gradient-to-b from-[#0A140F]/85 via-[#0A140F]/75 to-[#050B07]/85 border border-[#C29D59]/30 hover:border-[#C29D59]/60 shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:shadow-[0_25px_50px_rgba(194,157,89,0.2)] hover:-translate-y-1 transition-all duration-400 flex flex-col justify-between backdrop-blur-xl text-left overflow-hidden group"
+                className="obsidian-surface hover-lift hover-card-border hover-zoom rounded-[2rem] sm:rounded-[2.2rem] flex flex-col justify-between backdrop-blur-xl text-left overflow-hidden group"
               >
-                {/* Photo Frame on top */}
                 <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-black/40">
                   <Image
                     src={rule.image}
                     alt={rule.title}
                     fill
-                    className={`object-cover ${rule.imagePosition || "object-center"} group-hover:scale-105 transition-transform duration-700 brightness-90 group-hover:brightness-100`}
+                    className={`object-cover ${rule.imagePosition || "object-center"} hover-zoom-target brightness-90 group-hover:brightness-100`}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A140F] via-black/25 to-black/35" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070E0A] via-black/25 to-black/35" />
 
-                  {/* Floating Tag over image */}
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-[#E6C994] shadow-sm">
+                    <div className="w-9 h-9 rounded-xl bg-black/65 backdrop-blur-md border border-white/[0.14] flex items-center justify-center text-[#E6C994] shadow-sm">
                       <Icon className="w-4 h-4 text-[#C29D59]" />
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-bold text-[#E6C994] border border-[#C29D59]/40 shadow-xs uppercase tracking-wider">
+                    <span className="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md font-mono text-[10px] font-medium text-[#E6C994] border border-white/[0.12] shadow-xs uppercase tracking-[0.12em] tabular-nums">
                       {rule.tag}
                     </span>
                   </div>
                 </div>
 
-                {/* Content below */}
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-serif font-bold text-lg sm:text-xl text-white group-hover:text-[#E6C994] transition-colors mb-2 leading-snug">
+                    <h3 className="font-serif font-bold text-lg sm:text-xl text-white group-hover:text-[#E6C994] transition-colors duration-200 mb-2 leading-snug">
                       {rule.title}
                     </h3>
                     <p className="text-zinc-300 text-xs sm:text-sm font-light leading-relaxed">
@@ -174,9 +173,9 @@ export function RulesSection() {
           })}
         </div>
 
-        {/* Official Booking.com Policy Bento Grid */}
-        <div className="rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-b from-[#0A140F]/90 via-[#0A140F]/85 to-[#050B07]/90 border border-[#C29D59]/35 p-6 sm:p-10 shadow-[0_25px_60px_rgba(0,0,0,0.7)] backdrop-blur-2xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10 text-left">
+        {/* Official Booking.com Policy Swiss gap-px Bento Matrix */}
+        <div className="obsidian-surface specular-beam rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 backdrop-blur-2xl">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-white/[0.08] text-left">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <ShieldCheck className="w-5 h-5 text-[#C29D59]" />
@@ -188,38 +187,38 @@ export function RulesSection() {
                 Políticas registradas e verificadas no Booking.com para sua total segurança e planejamento.
               </p>
             </div>
-            <span className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1B3B2B] text-[#E6C994] border border-[#C29D59]/40 shadow-sm self-start sm:self-center">
+            <span className="px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.14em] font-medium bg-[#1B3B2B] text-[#E6C994] border border-white/[0.12] shadow-sm self-start sm:self-center">
               Políticas Oficiais Verificadas
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 text-left">
+          <div className="rounded-2xl overflow-hidden border border-white/[0.08] bg-white/[0.08] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px text-left">
             {officialPolicies.map((pol, i) => {
               const Icon = pol.icon;
               return (
                 <div
                   key={i}
-                  className="p-5 sm:p-6 rounded-2xl bg-black/40 border border-white/10 shadow-xs hover:border-[#C29D59]/40 transition-all flex flex-col justify-between space-y-3"
+                  className="p-5 sm:p-6 bg-[#070E0A] hover:bg-[#0B1610] transition-colors duration-200 flex flex-col justify-between space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-[#C29D59]/15 flex items-center justify-center text-[#E6C994] shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-[#C29D59]/10 border border-white/[0.08] flex items-center justify-center text-[#E6C994] shrink-0">
                         <Icon className="w-4 h-4 text-[#C29D59]" />
                       </div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#E6C994]">
+                      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#E6C994]">
                         {pol.label}
                       </span>
                     </div>
-                    <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider shrink-0">
+                    <span className="font-mono text-[10px] font-medium text-zinc-400 uppercase tracking-wider shrink-0">
                       {pol.badge}
                     </span>
                   </div>
 
                   <div>
-                    <p className="font-semibold text-sm sm:text-base text-white">
+                    <p className="font-semibold text-sm sm:text-base text-white tabular-nums">
                       {pol.value}
                     </p>
-                    <p className="text-sm text-zinc-300 font-light mt-1 leading-relaxed">
+                    <p className="text-sm text-zinc-300 font-light mt-1 leading-relaxed tabular-nums">
                       {pol.subvalue}
                     </p>
                   </div>

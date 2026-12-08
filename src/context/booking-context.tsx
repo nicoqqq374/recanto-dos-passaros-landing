@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 
 import { ROOMS_DATA, type Room } from "@/data/rooms";
-import { mapSaaSRooms, ROOMS_API_URL } from "@/lib/saas-rooms";
+import { buildRoomsApiUrl, mapSaaSRooms } from "@/lib/saas-rooms";
 
 interface BookingContextType {
   isOpen: boolean;
@@ -40,22 +40,42 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [isLoadingRooms, setIsLoadingRooms] = useState(true);
   const [isLiveSaaS, setIsLiveSaaS] = useState(false);
   const requestRef = useRef<AbortController | null>(null);
+  const activeUrlRef = useRef<string | null>(null);
 
-  const refreshRooms = useCallback(async () => {
-    if (requestRef.current) return;
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
+  const [selectedRoomName, setSelectedRoomName] = useState<string | null>(null);
+  const [checkInDate, setCheckInDate] = useState<string | null>(null);
+  const [checkOutDate, setCheckOutDate] = useState<string | null>(null);
+  const [guestsCount, setGuestsCount] = useState<string | null>(null);
+
+  const refreshRooms = useCallback(async (force = false) => {
+    const apiUrl = buildRoomsApiUrl({
+      checkIn: checkInDate,
+      checkOut: checkOutDate,
+      guests: guestsCount,
+    });
+
+    if (requestRef.current) {
+      if (!force && activeUrlRef.current === apiUrl) return;
+      requestRef.current.abort();
+      requestRef.current = null;
+    }
+
     const controller = new AbortController();
     requestRef.current = controller;
+    activeUrlRef.current = apiUrl;
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch(ROOMS_API_URL, { cache: "no-store", signal: controller.signal });
+      const response = await fetch(apiUrl, { cache: "no-store", signal: controller.signal });
       if (!response.ok) throw new Error(`Rooms API: ${response.status}`);
       const mapped = mapSaaSRooms(await response.json());
-      if (!controller.signal.aborted) {
+      if (!controller.signal.aborted && requestRef.current === controller) {
         setRooms(mapped);
         setIsLiveSaaS(true);
       }
     } catch (error) {
-      if (requestRef.current === controller) {
+      if (requestRef.current === controller && !controller.signal.aborted) {
         setIsLiveSaaS(false);
         console.warn("Não foi possível atualizar as acomodações; mantendo o último catálogo.", error);
       }
@@ -66,12 +86,12 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
         setIsLoadingRooms(false);
       }
     }
-  }, []);
+  }, [checkInDate, checkOutDate, guestsCount]);
 
   useEffect(() => {
-    void refreshRooms();
+    void refreshRooms(true);
     const refreshVisible = () => {
-      if (document.visibilityState === "visible") void refreshRooms();
+      if (document.visibilityState === "visible") void refreshRooms(false);
     };
     const interval = setInterval(refreshVisible, 30000);
     window.addEventListener("focus", refreshVisible);
@@ -87,13 +107,6 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
       pending?.abort();
     };
   }, [refreshRooms]);
-
-  const [isOpen, setIsOpen] = useState(false);
-  const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
-  const [selectedRoomName, setSelectedRoomName] = useState<string | null>(null);
-  const [checkInDate, setCheckInDate] = useState<string | null>(null);
-  const [checkOutDate, setCheckOutDate] = useState<string | null>(null);
-  const [guestsCount, setGuestsCount] = useState<string | null>(null);
 
   const openBooking = (
     roomId?: string,

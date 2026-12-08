@@ -1,18 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { BookingProvider } from "@/context/booking-context";
+import { MotionProvider } from "@/components/ui/motion-provider";
 import { ReservationModal } from "@/components/ui/reservation-modal";
 
 const serifFont = Playfair_Display({
-  variable: "--font-serif",
+  variable: "--font-playfair",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: ["400", "600", "700"],
   display: "swap",
 });
 
 const sansFont = Plus_Jakarta_Sans({
-  variable: "--font-sans",
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const monoFont = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -22,6 +32,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
 };
 
 export const metadata: Metadata = {
@@ -80,7 +92,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${serifFont.variable} ${sansFont.variable} scroll-smooth`}>
+    <html lang="pt-BR" className={`${serifFont.variable} ${sansFont.variable} ${monoFont.variable}`}>
       <head>
         <link rel="icon" href="/icon-32.png?v=4" type="image/png" sizes="32x32" />
         <link rel="icon" href="/icon-16.png?v=4" type="image/png" sizes="16x16" />
@@ -89,8 +101,10 @@ export default function RootLayout({
       </head>
       <body className="font-sans bg-[#050B07] text-white antialiased selection:bg-[#C29D59] selection:text-[#050B07]">
         <BookingProvider>
-          {children}
-          <ReservationModal />
+          <MotionProvider>
+            {children}
+            <ReservationModal />
+          </MotionProvider>
         </BookingProvider>
       </body>
     </html>

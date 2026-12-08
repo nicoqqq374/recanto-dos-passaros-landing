@@ -4,10 +4,14 @@ import React from "react";
 import Image from "next/image";
 import { Heart, Waves, Trees } from "lucide-react";
 import { motion } from "framer-motion";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 export function ManifestoSection() {
   const pillars = [
     {
+      num: "01",
       icon: Heart,
       title: "Intimidade & Conexão a Dois",
       tag: "Para Casais",
@@ -17,6 +21,7 @@ export function ManifestoSection() {
       highlight: "Privacidade absoluta para namorar e descansar",
     },
     {
+      num: "02",
       icon: Waves,
       title: "O Rio que Cura a Rotina",
       tag: "Terapia da Natureza",
@@ -26,6 +31,7 @@ export function ManifestoSection() {
       highlight: "Bica d'água natural e remansos cristalinos na pousada",
     },
     {
+      num: "03",
       icon: Trees,
       title: "Seu Pet Livre e sem Culpa",
       tag: "Hóspede de Honra",
@@ -37,36 +43,41 @@ export function ManifestoSection() {
   ];
 
   return (
-    <section id="refugio" className="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-transparent relative overflow-hidden">
+    <section
+      id="refugio"
+      className="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-transparent relative overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 lg:mb-20 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#C29D59]/40 text-[#E6C994] text-xs font-semibold uppercase tracking-wider shadow-xs backdrop-blur-md">
-            <span>A Filosofia do Recanto</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.10] text-[#E6C994] font-mono text-[11px] font-medium uppercase tracking-[0.2em] shadow-xs backdrop-blur-md">
+            <span>[ 01 / A FILOSOFIA DO RECANTO ]</span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.025em] text-white leading-[1.08]">
             Esqueça o relógio. Aqui o único compromisso é{" "}
             <span className="italic font-normal text-[#E6C994]">estar presente.</span>
           </h2>
 
-          <p className="text-zinc-300 text-[15px] sm:text-lg font-light leading-relaxed max-w-[62ch] mx-auto">
+          <p className="text-zinc-300 text-[15px] sm:text-lg font-light leading-relaxed max-w-[60ch] mx-auto">
             Deixe o estresse da cidade e as notificações para trás. Na Pousada Recanto dos Pássaros, o luxo é o ar puro da montanha, a água corrente no quintal e a tranquilidade de estar junto de quem você mais ama.
           </p>
         </div>
 
-        {/* 3 Pillars Editorial Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
-          {pillars.map((pillar, idx) => {
+        {/* Swiss gap-px Hairline Bento Grid */}
+        <motion.div
+          initial={{ opacity: 0, transform: "translateY(16px)" }}
+          whileInView={{ opacity: 1, transform: "translateY(0px)" }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.5, ease: EASE_OUT }}
+          className="specular-beam rounded-[2rem] sm:rounded-[2.4rem] overflow-hidden border border-white/[0.08] bg-white/[0.08] grid grid-cols-1 lg:grid-cols-3 gap-px shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+        >
+          {pillars.map((pillar) => {
             const Icon = pillar.icon;
             return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: idx * 0.12 }}
-                className="rounded-[2rem] sm:rounded-[2.4rem] bg-gradient-to-b from-[#0A140F]/90 via-[#0A140F]/80 to-[#050B07]/90 border border-[#C29D59]/30 hover:border-[#C29D59]/60 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:shadow-[0_25px_50px_rgba(194,157,89,0.18)] hover:-translate-y-1 transition-all duration-500 flex flex-col justify-between group backdrop-blur-2xl"
+              <SpotlightCard
+                key={pillar.num}
+                className="bg-[#070E0A] flex flex-col justify-between group hover-zoom backdrop-blur-2xl"
               >
                 {/* Photo Frame */}
                 <div className="relative h-60 sm:h-72 w-full overflow-hidden bg-black/40">
@@ -74,41 +85,52 @@ export function ManifestoSection() {
                     src={pillar.image}
                     alt={pillar.title}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="object-cover hover-zoom-target"
                     sizes="(max-width: 1024px) 100vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
-                  
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3.5 py-1 rounded-full text-xs font-semibold bg-[#0A140F]/90 text-[#E6C994] border border-[#C29D59]/40 shadow-sm backdrop-blur-md">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070E0A] via-black/25 to-black/30" />
+
+                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                    <span className="px-3 py-1 rounded-full font-mono text-[10px] font-medium uppercase tracking-[0.16em] bg-[#0A140F]/90 text-[#E6C994] border border-white/[0.12] shadow-sm backdrop-blur-md">
                       {pillar.tag}
+                    </span>
+                    <span className="font-mono text-xs font-semibold tabular-nums text-white/40">
+                      {pillar.num}
                     </span>
                   </div>
 
-                  <div className="absolute bottom-4 left-4 right-4 text-white text-xs font-medium flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#C29D59] shrink-0" />
+                  <div className="absolute bottom-4 left-4 right-4 text-white text-xs font-medium flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C29D59] shrink-0" />
                     <span className="text-zinc-200">{pillar.highlight}</span>
                   </div>
                 </div>
 
                 {/* Content */}
-                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4 text-left">
+                <div className="relative z-10 p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4 text-left">
                   <div className="space-y-2.5">
-                    <div className="w-10 h-10 rounded-2xl bg-[#C29D59]/15 border border-[#C29D59]/30 flex items-center justify-center text-[#E6C994] mb-3">
-                      <Icon className="w-5 h-5 text-[#C29D59]" />
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="w-10 h-10 rounded-xl bg-[#C29D59]/10 border border-white/[0.08] flex items-center justify-center text-[#E6C994]">
+                        <Icon className="w-5 h-5 text-[#C29D59]" />
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="font-serif text-3xl font-bold tabular-nums text-white/[0.06] select-none"
+                      >
+                        {pillar.num}
+                      </span>
                     </div>
-                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-white group-hover:text-[#E6C994] transition-colors leading-snug">
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-white group-hover:text-[#E6C994] transition-colors duration-200 leading-snug">
                       {pillar.title}
                     </h3>
-                    <p className="text-zinc-300 text-sm sm:text-[15px] font-light leading-relaxed max-w-[60ch]">
+                    <p className="text-zinc-300 text-sm sm:text-[15px] font-light leading-relaxed max-w-[58ch]">
                       {pillar.description}
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </SpotlightCard>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

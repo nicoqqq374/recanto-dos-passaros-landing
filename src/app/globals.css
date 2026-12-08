@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
 @layer base {
   :root {
     --background: #050b07;
@@ -7,9 +13,16 @@
     --card: #0a140f;
     --card-foreground: #ffffff;
     --muted: #a1a1aa;
-    --border: rgba(194, 157, 89, 0.25);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-gold-subtle: rgba(194, 157, 89, 0.28);
     --gold: #c29d59;
     --forest: #1b3b2b;
+
+    /* Strong custom motion curves */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   html {
@@ -17,11 +30,9 @@
     scroll-padding-top: 5.5rem;
     color-scheme: dark;
     background-color: #050b07;
+    -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    @media (prefers-reduced-motion: reduce) {
-      scroll-behavior: auto;
-    }
   }
 
   body {
@@ -50,21 +61,207 @@
     overflow-wrap: break-word;
   }
 
-  /* Mobile touch ergonomics: zero 300ms tap delay & clean tap highlight */
-  a,
-  button,
-  [role="button"],
+  /* Mobile-native inputs & touch ergonomics: >= 16px prevents iOS Safari auto-zoom */
   input,
   select,
   textarea {
+    font-size: 16px;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   /* Accessible keyboard focus indicator (WCAG 2.4.7 & 1.4.11 >= 3:1 contrast on dark) */
   :where(a:any-link, button, [role="button"]):focus-visible {
     outline: 2px solid #c29d59;
     outline-offset: 3px;
+  }
+}
+
+/* ============================================================
+   Awwwards Materiality & Lighting Primitives
+   ============================================================ */
+
+/* Static zero-cost SVG fractal-noise film grain */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Deep obsidian forest gradient with beveled top-rim studio highlight */
+.obsidian-surface {
+  background: linear-gradient(180deg, rgba(13, 24, 18, 0.88) 0%, rgba(7, 14, 10, 0.94) 100%);
+  border: 1px solid var(--border-hairline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 20px 50px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* 1px horizontal specular top rim beam on hero stages and primary consoles */
+.specular-beam {
+  position: relative;
+}
+
+.specular-beam::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  z-index: 20;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(194, 157, 89, 0.75) 38%,
+    rgba(246, 232, 202, 0.7) 50%,
+    rgba(194, 157, 89, 0.75) 62%,
+    transparent 100%
+  );
+}
+
+/* Tactile press feedback */
+.pressable {
+  transition: transform 160ms var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Smooth CSS Grid-Row Accordion */
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 220ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+.accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Edge-masked architectural ticker */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+/* Origin-aware popover transition */
+.popover-enter {
+  transform-origin: top left;
+  transition:
+    transform 180ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+@starting-style {
+  .popover-enter {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* Translucent chrome with reduced-transparency fallback */
+.chrome-translucent {
+  background-color: rgba(5, 11, 7, 0.88);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .chrome-translucent {
+    background-color: #050b07;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ============================================================
+   Hover Gating (prevent sticky-hover on touch screens)
+   ============================================================ */
+.hover-lift {
+  transition:
+    transform 240ms var(--ease-out),
+    border-color 200ms ease,
+    box-shadow 240ms ease;
+}
+
+.hover-card-border {
+  transition: border-color 200ms ease;
+}
+
+.hover-zoom-target {
+  transition: transform 500ms var(--ease-out);
+}
+
+.hover-btn-scale {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+
+  .hover-card-border:hover {
+    border-color: rgba(194, 157, 89, 0.42);
+  }
+
+  .hover-zoom:hover .hover-zoom-target {
+    transform: scale(1.05);
+  }
+
+  .hover-btn-scale:hover {
+    transform: scale(1.02);
+  }
+
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
   }
 }
 
@@ -97,20 +294,38 @@
   background: #c29d59;
 }
 
-/* Subtle luxury keyframes with reduced-motion respect */
-@keyframes soft-float {
-  0%,
-  100% {
-    transform: translateY(0px);
+/* ============================================================
+   Reduced Motion Accessibility (keep gentle opacity, remove travel)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    transform: translateY(-8px);
-  }
-}
 
-.animate-soft-float {
-  animation: soft-float 6s ease-in-out infinite;
-  @media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  .hover-lift,
+  .hover-zoom-target,
+  .hover-btn-scale,
+  .pressable {
+    transition: opacity 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .hover-lift:hover,
+  .hover-zoom:hover .hover-zoom-target,
+  .hover-btn-scale:hover,
+  .pressable:active {
+    transform: none;
+  }
+
+  .accordion-grid {
+    transition: opacity 180ms ease;
+  }
+
+  .animate-ping,
+  .animate-pulse {
     animation: none;
   }
 }

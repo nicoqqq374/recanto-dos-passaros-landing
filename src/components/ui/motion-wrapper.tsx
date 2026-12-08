@@ -3,6 +3,8 @@
 import React from "react";
 import { motion, HTMLMotionProps } from "framer-motion";
 
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
 interface MotionFadeProps extends HTMLMotionProps<"div"> {
   children: React.ReactNode;
   delay?: number;
@@ -16,27 +18,27 @@ export function MotionFade({
   className = "",
   ...props
 }: MotionFadeProps) {
-  const getInitialPosition = () => {
+  const getInitialTransform = () => {
     switch (direction) {
       case "up":
-        return { y: 30, x: 0 };
+        return "translateY(20px)";
       case "down":
-        return { y: -30, x: 0 };
+        return "translateY(-20px)";
       case "left":
-        return { x: 30, y: 0 };
+        return "translateX(20px)";
       case "right":
-        return { x: -30, y: 0 };
+        return "translateX(-20px)";
       default:
-        return { x: 0, y: 0 };
+        return "translate3d(0, 0, 0)";
     }
   };
 
   return (
     <motion.div
-      initial={{ opacity: 0, ...getInitialPosition(), filter: "blur(4px)" }}
-      whileInView={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, transform: getInitialTransform(), filter: "blur(3px)" }}
+      whileInView={{ opacity: 1, transform: "translate3d(0, 0, 0)", filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.55, delay, ease: EASE_OUT }}
       className={className}
       {...props}
     >

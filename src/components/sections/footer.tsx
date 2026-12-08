@@ -11,32 +11,28 @@ export function Footer() {
     "https://wa.me/5522981054265?text=Ol%C3%A1%2C+gostaria+de+informa%C3%A7%C3%B5es+sobre+reservas+na+Pousada+Recanto+dos+P%C3%A1ssaros";
 
   const footerLinks = [
-    { href: "#chales", label: "Chalés & Suítes" },
-    { href: "#rio", label: "Rio & Piscinas" },
-    { href: "#lazer", label: "Lazer & Day Use" },
-    { href: "#cafe", label: "Café Colonial" },
-    { href: "#pet-friendly", label: "Pet Friendly VIP" },
-    { href: "#galeria", label: "Galeria de Fotos" },
-    { href: "#avaliacoes", label: "Avaliações 9.1" },
-    { href: "#localizacao", label: "Como Chegar" },
+    { href: "/#chales", label: "Chalés & Suítes" },
+    { href: "/experiencias", label: "Experiências & Rio" },
+    { href: "/experiencias#cafe", label: "Café Colonial" },
+    { href: "/experiencias#pet-friendly", label: "Pet Friendly VIP" },
+    { href: "/experiencias#galeria", label: "Galeria de Fotos" },
+    { href: "/#avaliacoes", label: "Avaliações 9.1" },
+    { href: "/#localizacao", label: "Como Chegar" },
+    { href: "/reservar", label: "Reserva Direta" },
   ];
 
   return (
-    <footer className="bg-[#050B07]/90 backdrop-blur-2xl border-t border-[#C29D59]/25 pt-8 sm:pt-10 pb-6 sm:pb-6 px-4 sm:px-6 lg:px-8 text-zinc-300 text-xs sm:text-[13px] relative overflow-hidden">
-      {/* Subtle top gold accent glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 max-w-4xl h-px bg-gradient-to-r from-transparent via-[#C29D59]/50 to-transparent pointer-events-none" />
-
+    <footer className="specular-beam bg-[#050B07]/95 backdrop-blur-2xl border-t border-white/[0.08] pt-10 sm:pt-12 pb-24 sm:pb-10 px-4 sm:px-6 lg:px-8 text-zinc-300 text-xs sm:text-[13px] relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10 text-left">
         {/* Main 4-Column Compact Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 mb-6 sm:mb-8">
-          
-          {/* Col 1: Brand (4 cols on lg) */}
+          {/* Col 1: Brand */}
           <div className="lg:col-span-4 space-y-2.5">
             <Link
               href="#"
-              className="inline-flex items-center gap-3 group shrink-0 select-none"
+              className="inline-flex items-center gap-3 group hover-zoom shrink-0 select-none pressable"
             >
-              <div className="relative w-11 h-11 shrink-0 aspect-square overflow-hidden rounded-full shadow-md group-hover:scale-105 transition-transform bg-white/5 p-0.5 border border-[#C29D59]/40">
+              <div className="relative w-11 h-11 shrink-0 aspect-square overflow-hidden rounded-full shadow-md hover-zoom-target bg-white/5 p-0.5 border border-white/[0.12]">
                 <Image
                   src="/logo.png"
                   alt="Pousada Recanto dos Pássaros Sana Chalés"
@@ -46,10 +42,10 @@ export function Footer() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-serif text-lg font-bold text-white group-hover:text-[#E6C994] transition-colors leading-tight">
+                <span className="font-serif text-lg font-bold text-white group-hover:text-[#E6C994] transition-colors duration-200 leading-tight">
                   Recanto dos Pássaros
                 </span>
-                <span className="text-[10px] tracking-widest text-[#C29D59] uppercase font-semibold">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[#C29D59] uppercase font-medium">
                   Sana Chalés · Sana RJ
                 </span>
               </div>
@@ -65,9 +61,9 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Col 2: Navigation 2-col compact (3 cols on lg) */}
+          {/* Col 2: Navigation */}
           <div className="lg:col-span-3">
-            <h4 className="font-semibold text-white uppercase tracking-wider text-[11px] mb-2.5 text-[#E6C994]">
+            <h4 className="font-mono font-medium uppercase tracking-[0.16em] text-[11px] mb-2.5 text-[#E6C994]">
               Navegação
             </h4>
             <ul className="grid grid-cols-2 gap-x-2 gap-y-1.5 text-xs">
@@ -75,7 +71,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="inline-block py-0.5 text-zinc-300 hover:text-[#E6C994] transition-colors"
+                    className="inline-block py-0.5 text-zinc-300 hover:text-[#E6C994] transition-colors duration-150"
                   >
                     {link.label}
                   </a>
@@ -84,12 +80,12 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Diferenciais (2 cols on lg) */}
+          {/* Col 3: Diferenciais */}
           <div className="lg:col-span-2 space-y-2">
-            <h4 className="font-semibold text-white uppercase tracking-wider text-[11px] mb-2.5 text-[#E6C994]">
+            <h4 className="font-mono font-medium uppercase tracking-[0.16em] text-[11px] mb-2.5 text-[#E6C994]">
               Destaques
             </h4>
-            <ul className="space-y-1.5 text-xs text-zinc-300">
+            <ul className="space-y-1.5 text-xs text-zinc-300 tabular-nums">
               <li className="flex items-center gap-2">
                 <Waves className="w-3.5 h-3.5 text-[#C29D59] shrink-0" />
                 <span>Rio no Quintal</span>
@@ -109,9 +105,9 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 4: Contato & WhatsApp (3 cols on lg) */}
+          {/* Col 4: Contato & WhatsApp */}
           <div className="lg:col-span-3 space-y-2">
-            <h4 className="font-semibold text-white uppercase tracking-wider text-[11px] mb-2 text-[#E6C994]">
+            <h4 className="font-mono font-medium uppercase tracking-[0.16em] text-[11px] mb-2 text-[#E6C994]">
               Atendimento & Contato
             </h4>
             <div className="space-y-1.5 text-xs text-zinc-300">
@@ -125,14 +121,14 @@ export function Footer() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#1B3B2B] hover:bg-[#234B37] text-white font-semibold text-xs inline-flex items-center gap-2 border border-[#C29D59]/40 hover:border-[#C29D59]/70 transition-all active:scale-95 shadow-sm group"
+                  className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#1B3B2B] hover:bg-[#234B37] text-white font-semibold text-xs inline-flex items-center gap-2 border border-white/[0.12] hover:border-[#C29D59]/60 transition-[transform,background-color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] shadow-sm group"
                 >
-                  <WhatsAppIcon className="w-3.5 h-3.5 text-[#E6C994] group-hover:scale-105 transition-transform" />
+                  <WhatsAppIcon className="w-3.5 h-3.5 text-[#E6C994]" />
                   <span>Falar no WhatsApp</span>
                 </a>
               </div>
 
-              <p className="text-[11px] text-zinc-400 pt-0.5">
+              <p className="text-[11px] text-zinc-400 pt-0.5 tabular-nums">
                 Check-in a partir das 14h • Check-out até 12h
               </p>
             </div>
@@ -140,9 +136,9 @@ export function Footer() {
         </div>
 
         {/* Bottom Credits & Devisão Studio Signature */}
-        <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-zinc-400">
+        <div className="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-zinc-400">
           <div>
-            <p>
+            <p className="tabular-nums">
               © {new Date().getFullYear()} Pousada Recanto dos Pássaros. Todos os direitos reservados.
             </p>
             <p className="text-[11px] text-zinc-500 mt-0.5">
@@ -150,14 +146,13 @@ export function Footer() {
             </p>
           </div>
 
-          {/* DEVISÃO STUDIO Signature */}
           <div className="flex items-center gap-1.5 text-xs text-zinc-400">
             <span>Desenvolvido por</span>
             <a
               href="https://devisaostudio.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#F97316]/50 transition-all font-bold cursor-pointer"
+              className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.10] hover:border-[#F97316]/50 transition-[transform,background-color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] font-bold cursor-pointer"
               title="DEVISÃO STUDIO — devisaostudio.com"
             >
               <span className="text-xs font-extrabold tracking-tight">
@@ -165,13 +160,22 @@ export function Footer() {
                 <span className="text-[#F97316] font-black drop-shadow-[0_0_6px_rgba(249,115,22,0.6)]">V</span>
                 <span className="text-white">ISÃO</span>
               </span>
-              <span className="text-zinc-400 text-[9px] uppercase tracking-widest font-semibold group-hover:text-white transition-colors">
+              <span className="text-zinc-400 text-[9px] uppercase tracking-widest font-semibold group-hover:text-white transition-colors duration-150">
                 STUDIO
               </span>
             </a>
           </div>
         </div>
 
+        {/* Monumental Architectural Watermark */}
+        <div
+          aria-hidden="true"
+          className="mt-8 sm:mt-10 pt-2 text-center select-none pointer-events-none overflow-hidden"
+        >
+          <span className="font-serif font-bold uppercase tracking-[0.06em] text-[clamp(1.75rem,7.5vw,6.25rem)] leading-none text-white/[0.03] whitespace-nowrap block">
+            RECANTO DOS PÁSSAROS
+          </span>
+        </div>
       </div>
     </footer>
   );

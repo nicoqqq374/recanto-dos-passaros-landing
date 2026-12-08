@@ -2,7 +2,8 @@
 
 import React, { useRef, useEffect, useState } from "react";
 
-const VIDEO_SRC = "/videos/trilha-walkthrough.mp4?v=360loop";
+const DESKTOP_VIDEO_SRC = "/videos/trilha-walkthrough-fast.mp4?v=360fast";
+const MOBILE_VIDEO_SRC = "/videos/trilha-walkthrough-mobile.mp4?v=360fast";
 const POSTER_SRC = "/videos/trilha-poster.jpg?v=360loop";
 
 export function GlobalVideoBackground() {
@@ -16,6 +17,13 @@ export function GlobalVideoBackground() {
     video.pause();
     video.muted = true;
     video.defaultMuted = true;
+
+    const isMobileViewport = window.innerWidth < 768;
+    const selectedVideoSrc = isMobileViewport ? MOBILE_VIDEO_SRC : DESKTOP_VIDEO_SRC;
+    if (!video.getAttribute("src")) {
+      video.src = selectedVideoSrc;
+      video.load();
+    }
 
     // Respect user reduced-motion preference (WCAG & modern scrollytelling standard)
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -232,7 +240,7 @@ export function GlobalVideoBackground() {
     const abortController = new AbortController();
     const preloadTimer = window.setTimeout(() => {
       if (prefersReducedMotion) return;
-      fetch(VIDEO_SRC, {
+      fetch(selectedVideoSrc, {
         signal: abortController.signal,
         cache: "force-cache",
       })
@@ -282,16 +290,15 @@ export function GlobalVideoBackground() {
         contain: "strict",
       }}
     >
-      {/* Pure Zero-Filter GPU Hardware Video Layer (60fps, pre-graded in YUV for DirectComposition overlay) */}
+      {/* Adaptive Hardware Video Layer: ~2.8MB on mobile (<768px), ~5MB on desktop */}
       <video
         ref={videoRef}
-        src={VIDEO_SRC}
         poster={POSTER_SRC}
         width={1280}
         height={720}
         playsInline
         muted
-        preload="auto"
+        preload="metadata"
         disablePictureInPicture
         disableRemotePlayback
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${

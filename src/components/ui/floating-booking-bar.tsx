@@ -63,7 +63,11 @@ export function FloatingBookingBar() {
           <div className="flex items-center gap-1.5 mb-0.5 min-w-0">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C29D59] animate-pulse shrink-0" />
             <span className="text-[9.5px] sm:text-[10px] text-zinc-200 group-hover/price:text-[#E6C994] font-semibold uppercase tracking-wider transition-colors truncate">
-              Tarifa Oficial
+              {rooms.some((r) => r.quote?.activePackageName)
+                ? `Pacote ${rooms.find((r) => r.quote?.activePackageName)?.quote?.activePackageName}`
+                : rooms.some((r) => r.quote?.hasWeekendPricing && r.quote?.touchesWeekend)
+                  ? "Tarifa Fim de Semana"
+                  : "Tarifa Oficial"}
             </span>
           </div>
           <div className="flex items-baseline gap-1 whitespace-nowrap">

@@ -1,9 +1,26 @@
+export interface RoomQuote {
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  averageNightlyPrice: number;
+  totalAmount: number;
+  hasWeekendPricing: boolean;
+  touchesWeekend: boolean;
+  isSpecialPeriod: boolean;
+  activePackageName: string | null;
+  meetsMinNights: boolean;
+  minNightsRequired: number;
+  minNightsError: string | null;
+}
+
 export interface Room {
   id: string;
   name: string;
   type: 'suite' | 'cabana' | 'compartilhado' | 'camping';
   typeName: string;
   price: number;
+  basePrice?: number;
+  quote?: RoomQuote | null;
   capacity: number;
   features: string[];
   description: string;

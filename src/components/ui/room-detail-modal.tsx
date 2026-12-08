@@ -274,12 +274,27 @@ export function RoomDetailModal({ room, onClose }: RoomDetailModalProps) {
               <div className="w-full sm:w-auto flex items-center justify-between sm:block">
                 {room.price > 0 ? (
                   <div>
-                    <span className="text-[10px] text-[#5E7165] uppercase tracking-wider block font-semibold">Tarifa Direta Oficial</span>
+                    <span className="text-[10px] text-[#5E7165] uppercase tracking-wider block font-semibold">
+                      {room.quote?.activePackageName
+                        ? `Pacote ${room.quote.activePackageName}`
+                        : room.quote?.hasWeekendPricing && room.quote?.touchesWeekend
+                          ? "Tarifa Fim de Semana"
+                          : room.quote
+                            ? "Tarifa p/ suas datas"
+                            : "Tarifa Direta Oficial"}
+                    </span>
                     <div className="flex items-baseline gap-1">
                       <span className="text-xs text-[#1B3B2B] font-bold">R$</span>
-                      <span className="text-2xl sm:text-3xl font-extrabold text-[#14221A] tracking-tight">{room.price}</span>
+                      <span className="text-2xl sm:text-3xl font-extrabold text-[#14221A] tracking-tight">
+                        {room.price.toLocaleString("pt-BR")}
+                      </span>
                       <span className="text-xs text-[#536459]">/noite</span>
                     </div>
+                    {room.quote && (
+                      <span className="text-[11px] text-[#1B3B2B] font-semibold block">
+                        Total ({room.quote.nights} {room.quote.nights === 1 ? "noite" : "noites"}): R$ {room.quote.totalAmount.toLocaleString("pt-BR")}
+                      </span>
+                    )}
                   </div>
                 ) : (
                   <div>

@@ -88,12 +88,27 @@ function RoomCard({ room, onSelect, onBook }: RoomCardProps) {
             <div>
               {room.price > 0 ? (
                 <div>
-                  <span className="text-[10px] text-zinc-400 uppercase tracking-wider block font-semibold">Diária a partir de</span>
+                  <span className="text-[10px] text-zinc-400 uppercase tracking-wider block font-semibold">
+                    {room.quote?.activePackageName
+                      ? `Pacote ${room.quote.activePackageName}`
+                      : room.quote?.hasWeekendPricing && room.quote?.touchesWeekend
+                        ? "Tarifa Fim de Semana"
+                        : room.quote
+                          ? "Diária p/ suas datas"
+                          : "Diária a partir de"}
+                  </span>
                   <div className="flex items-baseline gap-1">
                     <span className="text-xs text-[#E6C994] font-bold">R$</span>
-                    <span className="text-2xl font-extrabold text-white tracking-tight">{room.price}</span>
+                    <span className="text-2xl font-extrabold text-white tracking-tight">
+                      {room.price.toLocaleString("pt-BR")}
+                    </span>
                     <span className="text-xs text-zinc-400 font-normal">/noite</span>
                   </div>
+                  {room.quote && (
+                    <span className="text-[11px] text-[#E6C994]/90 font-medium block mt-0.5">
+                      Total ({room.quote.nights} {room.quote.nights === 1 ? "noite" : "noites"}): R$ {room.quote.totalAmount.toLocaleString("pt-BR")}
+                    </span>
+                  )}
                 </div>
               ) : (
                 <div>

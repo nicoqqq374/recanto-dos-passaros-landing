@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import type { Room } from "@/data/rooms";
+import Link from "next/link";
+import { slugifyRoomName, type Room } from "@/data/rooms";
 import { Users, BedDouble, Check, Calendar, ChevronLeft, ChevronRight, Eye } from "lucide-react";
 import { useBooking } from "@/context/booking-context";
 import { RoomDetailModal } from "@/components/ui/room-detail-modal";
@@ -118,15 +119,14 @@ function RoomCard({ room, onSelect, onBook }: RoomCardProps) {
               )}
             </div>
 
-            {/* Ver Fotos Button (>= 44px height) */}
-            <button
-              type="button"
-              onClick={() => onSelect(room)}
-              className="min-h-[44px] flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/20 active:scale-95 transition-all cursor-pointer border border-white/15"
+            {/* Ver Chalé Dedicated Page Link (>= 44px height) */}
+            <Link
+              href={`/chales/${slugifyRoomName(room.name)}`}
+              className="min-h-[44px] flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/20 active:scale-95 transition-all cursor-pointer border border-white/15 shrink-0"
             >
               <Eye className="w-3.5 h-3.5 text-[#C29D59]" />
-              <span>Ver Fotos</span>
-            </button>
+              <span>Ver Chalé</span>
+            </Link>
           </div>
 
           {/* Full-width High-Converting Reservar Button (>= 48px height) */}

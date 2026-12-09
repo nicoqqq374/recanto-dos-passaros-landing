@@ -53,31 +53,27 @@ export function FloatingBookingBar() {
     >
       <div className="pointer-events-auto w-full max-w-[430px] sm:w-auto sm:max-w-fit pl-3.5 pr-2 py-1.5 sm:px-5 sm:py-2.5 rounded-full bg-[#122218]/95 backdrop-blur-2xl border border-[#C29D59]/45 hover:border-[#C29D59]/70 shadow-[0_16px_42px_rgba(20,34,26,0.38)] flex items-center justify-between gap-2 sm:gap-5 text-white transition-all duration-300 overflow-hidden">
         
-        {/* Left Side: Live Badge + Price Info */}
-        <button
-          type="button"
-          onClick={handleBookingAction}
-          className="min-w-0 flex-1 sm:flex-none min-h-[40px] sm:min-h-[44px] flex flex-col justify-center text-left leading-tight cursor-pointer group/price select-none bg-transparent border-0 p-0 active:scale-[0.98] transition-transform"
-          title="Clique para ver datas disponíveis"
+        {/* Left Side: Direct WhatsApp Reservation CTA */}
+        <a
+          href="https://wa.me/5522981054265?text=Ol%C3%A1%2C+gostaria+de+fazer+uma+reserva+direta+na+Pousada+Recanto+dos+P%C3%A1ssaros"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="min-w-0 flex-1 sm:flex-none min-h-[40px] sm:min-h-[44px] flex flex-col justify-center text-left leading-tight cursor-pointer group/wa select-none active:scale-[0.98] transition-transform"
+          title="Fazer reserva diretamente pelo WhatsApp"
         >
           <div className="flex items-center gap-1.5 mb-0.5 min-w-0">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C29D59] animate-pulse shrink-0" />
-            <span className="text-[9.5px] sm:text-[10px] text-zinc-200 group-hover/price:text-[#E6C994] font-semibold uppercase tracking-wider transition-colors truncate">
-              {rooms.some((r) => r.quote?.activePackageName)
-                ? `Pacote ${rooms.find((r) => r.quote?.activePackageName)?.quote?.activePackageName}`
-                : rooms.some((r) => r.quote?.hasWeekendPricing && r.quote?.touchesWeekend)
-                  ? "Tarifa Fim de Semana"
-                  : "Tarifa Oficial"}
+            <span className="text-[9.5px] sm:text-[10px] text-zinc-200 group-hover/wa:text-[#E6C994] font-semibold uppercase tracking-wider transition-colors truncate">
+              Atendimento Direto
             </span>
           </div>
           <div className="flex items-baseline gap-1 whitespace-nowrap">
-            <span className="text-[10px] sm:text-[11px] text-zinc-300 font-light">a partir de</span>
-            <span className="text-[#E6C994] font-extrabold text-[13.5px] sm:text-base tracking-tight font-serif">
-              R$ {minimumPrice.toLocaleString("pt-BR")}
+            <span className="text-[11px] sm:text-xs text-zinc-200 font-light">Reserve pelo</span>
+            <span className="text-[#E6C994] font-extrabold text-[13.5px] sm:text-[15px] tracking-tight font-serif">
+              WhatsApp
             </span>
-            <span className="text-[9.5px] sm:text-[10px] text-zinc-300 font-normal">/noite</span>
           </div>
-        </button>
+        </a>
 
         {/* Vertical divider */}
         <div className="h-6 sm:h-7 w-px bg-white/15 shrink-0" aria-hidden="true" />

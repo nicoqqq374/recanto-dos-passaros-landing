@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /api/
 
-Sitemap: https://sanaviewhostel.com.br/sitemap.xml
-Sitemap: https://www.sanaviewhostel.com.br/sitemap.xml
+Sitemap: https://pousadarecantosana.com.br/sitemap.xml

@@ -11,14 +11,14 @@ export function Footer() {
     "https://wa.me/5522981054265?text=Ol%C3%A1%2C+gostaria+de+informa%C3%A7%C3%B5es+sobre+reservas+na+Pousada+Recanto+dos+P%C3%A1ssaros";
 
   const footerLinks = [
-    { href: "#chales", label: "Chalés & Suítes" },
-    { href: "#rio", label: "Rio & Piscinas" },
-    { href: "#lazer", label: "Lazer & Day Use" },
-    { href: "#cafe", label: "Café Colonial" },
-    { href: "#pet-friendly", label: "Pet Friendly VIP" },
-    { href: "#galeria", label: "Galeria de Fotos" },
-    { href: "#avaliacoes", label: "Avaliações 9.1" },
-    { href: "#localizacao", label: "Como Chegar" },
+    { href: "/#chales", label: "Chalés & Suítes" },
+    { href: "/experiencias", label: "Experiências & Rio" },
+    { href: "/experiencias#cafe", label: "Café Colonial" },
+    { href: "/experiencias#pet-friendly", label: "Pet Friendly VIP" },
+    { href: "/experiencias#galeria", label: "Galeria de Fotos" },
+    { href: "/#avaliacoes", label: "Avaliações 9.1" },
+    { href: "/#localizacao", label: "Como Chegar" },
+    { href: "/reservar", label: "Reserva Direta" },
   ];
 
   return (

@@ -33,39 +33,33 @@ export function Header() {
 
   const navLinks = [
     {
-      href: "#cafe",
-      shortLabel: "Café Colonial",
-      fullLabel: "Café Colonial",
-      visibility: "flex",
-    },
-    {
-      href: "#chales",
+      href: "/#chales",
       shortLabel: "Chalés",
       fullLabel: "Chalés & Suítes",
       visibility: "flex",
     },
     {
-      href: "#rio",
-      shortLabel: "Rio & Piscinas",
-      fullLabel: "O Rio & Piscinas",
+      href: "/experiencias",
+      shortLabel: "Experiências",
+      fullLabel: "Experiências & Rio",
       visibility: "flex",
     },
     {
-      href: "#lazer",
-      shortLabel: "Lazer",
-      fullLabel: "Lazer & Day Use",
+      href: "/#avaliacoes",
+      shortLabel: "Avaliações",
+      fullLabel: "Avaliações 9.1",
+      visibility: "flex",
+    },
+    {
+      href: "/#localizacao",
+      shortLabel: "Localização",
+      fullLabel: "Como Chegar",
       visibility: "hidden xl:flex",
     },
     {
-      href: "#pet-friendly",
-      shortLabel: "Pet Friendly",
-      fullLabel: "Pet Friendly",
-      visibility: "hidden min-[1500px]:flex",
-    },
-    {
-      href: "#avaliacoes",
-      shortLabel: "Avaliações",
-      fullLabel: "Avaliações 9.1",
+      href: "/reservar",
+      shortLabel: "Tarifas",
+      fullLabel: "Reserva Direta",
       visibility: "flex",
     },
   ];
@@ -85,7 +79,7 @@ export function Header() {
         
         {/* Brand Logo & Wordmark (Fluid scaling with min-w-0 to guarantee mobile buttons never overflow) */}
         <Link
-          href="#"
+          href="/"
           className="flex items-center gap-1.5 sm:gap-2.5 group shrink min-w-0 select-none rounded-xl py-0.5"
         >
           <div className="relative w-8 h-8 sm:w-11 sm:h-11 shrink-0 aspect-square overflow-hidden rounded-full shadow-xs group-hover:scale-105 transition-transform duration-300">

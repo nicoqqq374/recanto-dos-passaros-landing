@@ -1,7 +1,8 @@
 import { Header } from "@/components/layout/header";
 import { Hero } from "@/components/sections/hero";
-import { RoomsSection } from "@/components/sections/rooms-section";
 import { ExperienceBentoSection } from "@/components/sections/experience-bento-section";
+import { BreakfastSection } from "@/components/sections/breakfast-section";
+import { RoomsSection } from "@/components/sections/rooms-section";
 import { BookingSection } from "@/components/sections/booking-section";
 import { ReviewsSection } from "@/components/sections/reviews-section";
 import { LocationSection } from "@/components/sections/location-section";
@@ -47,19 +48,22 @@ export default function Home() {
         {/* 1. Hero + Quick Booking Bar */}
         <Hero />
 
-        {/* 2. Chalés & Suítes (immediate discovery & live date-aware pricing) */}
-        <RoomsSection />
-
-        {/* 3. Interactive Experience Showcase (Rio, Café, Pet VIP, Lazer -> /experiencias) */}
+        {/* 2. Interactive Experience Showcase (Rio, Café, Pet VIP, Lazer -> /experiencias) */}
         <ExperienceBentoSection />
 
-        {/* 4. Live Booking Engine */}
+        {/* 3. Café Colonial / Café da Roça Spotlight */}
+        <BreakfastSection />
+
+        {/* 4. Chalés & Suítes (live date-aware pricing) */}
+        <RoomsSection />
+
+        {/* 5. Live Booking Engine */}
         <BookingSection />
 
-        {/* 5. Social Proof */}
+        {/* 6. Social Proof */}
         <ReviewsSection />
 
-        {/* 6. Location & Essential FAQ */}
+        {/* 7. Location & Essential FAQ */}
         <LocationSection />
         <FaqSection />
       </main>

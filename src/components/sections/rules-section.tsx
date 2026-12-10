@@ -93,7 +93,7 @@ export function RulesSection() {
     {
       icon: CreditCard,
       label: "Formas de Pagamento",
-      value: "Pix Instantâneo (Tarifa Direta)",
+      value: "50% via Pix na reserva · restante em cartão ou dinheiro no check-in",
       subvalue:
         "Cartões: Visa, MasterCard, Elo, Hipercard, Amex, Diners e Dinheiro.",
       badge: "Flexível & Seguro",

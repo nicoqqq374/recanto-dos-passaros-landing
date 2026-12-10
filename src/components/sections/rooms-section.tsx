@@ -3,7 +3,7 @@
 import React, { useState, useRef } from "react";
 import Link from "next/link";
 import { slugifyRoomName, type Room } from "@/data/rooms";
-import { Users, BedDouble, Check, Calendar, ChevronLeft, ChevronRight, Eye } from "lucide-react";
+import { Users, BedDouble, Check, Calendar, ChevronLeft, ChevronRight, Eye, QrCode, CreditCard, Banknote, ShieldCheck } from "lucide-react";
 import { useBooking } from "@/context/booking-context";
 import { RoomDetailModal } from "@/components/ui/room-detail-modal";
 import Image from "next/image";
@@ -252,6 +252,50 @@ export function RoomsSection() {
             >
               <ChevronRight className="w-4.5 h-4.5" />
             </button>
+          </div>
+        </div>
+
+        {/* Payment Methods Visual Strip (50% Pix + 50% Cartão ou Dinheiro no Check-in) */}
+        <div className="mt-10 sm:mt-14 glass-copy rounded-[2rem] p-5 sm:p-7 border border-[#C29D59]/35">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-1.5 text-left">
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#E6C994]">
+                <ShieldCheck className="w-4 h-4 text-[#C29D59] shrink-0" />
+                <span>Formas de Pagamento Oficiais</span>
+              </div>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">
+                Reserve fácil e com transparência total
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 flex-1 lg:max-w-2xl">
+              <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#0A140F]/85 border border-[#C29D59]/30">
+                <div className="w-10 h-10 rounded-xl bg-[#C29D59]/15 border border-[#C29D59]/35 flex items-center justify-center text-[#E6C994] shrink-0">
+                  <QrCode className="w-5 h-5" />
+                </div>
+                <div className="text-left">
+                  <span className="block text-sm font-bold text-white">50% via Pix na Reserva</span>
+                  <span className="block text-xs text-zinc-300 mt-0.5 leading-relaxed">
+                    Garante seu chalé e confirmação imediata da data.
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#0A140F]/85 border border-[#C29D59]/30">
+                <div className="w-10 h-10 rounded-xl bg-[#C29D59]/15 border border-[#C29D59]/35 flex items-center justify-center text-[#E6C994] shrink-0">
+                  <div className="flex items-center gap-0.5">
+                    <CreditCard className="w-4 h-4" />
+                    <Banknote className="w-4 h-4" />
+                  </div>
+                </div>
+                <div className="text-left">
+                  <span className="block text-sm font-bold text-white">Restante em Cartão ou Dinheiro</span>
+                  <span className="block text-xs text-zinc-300 mt-0.5 leading-relaxed">
+                    Os outros 50% são pagos tranquilamente no check-in.
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

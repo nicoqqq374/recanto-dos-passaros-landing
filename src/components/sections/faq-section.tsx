@@ -117,7 +117,7 @@ export function FaqSection() {
       tag: "Melhor Tarifa Garantida",
       question: "Como funciona a reserva online no site oficial da pousada?",
       answer:
-        "Você reserva em tempo real pelo nosso motor de reservas Simple Reservas integrado, com visualização de datas livres no calendário ao vivo, pagamento seguro via Pix com confirmação instantânea ou cartão de crédito, garantindo a melhor tarifa oficial direta sem intermediários.",
+        "Você reserva em tempo real pelo nosso motor de reservas Simple Reservas integrado, com visualização de datas livres no calendário ao vivo. Para confirmar a reserva, o pagamento é de 50% via Pix e o restante (50%) no check-in em cartão ou dinheiro — garantindo a melhor tarifa oficial direta sem intermediários.",
     },
   ];
 

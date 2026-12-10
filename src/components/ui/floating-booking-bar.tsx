@@ -51,14 +51,14 @@ export function FloatingBookingBar() {
           : "opacity-0 pointer-events-none translate-y-8"
       }`}
     >
-      <div className="pointer-events-auto w-full max-w-[430px] sm:w-auto sm:max-w-fit pl-3.5 pr-2 py-1.5 sm:px-5 sm:py-2.5 rounded-full bg-[#122218]/95 backdrop-blur-2xl border border-[#C29D59]/45 hover:border-[#C29D59]/70 shadow-[0_16px_42px_rgba(20,34,26,0.38)] flex items-center justify-between gap-2 sm:gap-5 text-white transition-all duration-300 overflow-hidden">
+      <div className="pointer-events-auto w-auto max-w-[calc(100vw-1.5rem)] pl-4 pr-2 py-1.5 sm:pl-5 sm:pr-2.5 sm:py-2 rounded-full bg-[#122218]/95 backdrop-blur-2xl border border-[#C29D59]/45 hover:border-[#C29D59]/70 shadow-[0_16px_42px_rgba(20,34,26,0.38)] flex items-center justify-center gap-3 sm:gap-4 text-white transition-all duration-300 overflow-hidden">
         
         {/* Left Side: Direct WhatsApp Reservation CTA */}
         <a
           href="https://wa.me/5522981054265?text=Ol%C3%A1%2C+gostaria+de+fazer+uma+reserva+direta+na+Pousada+Recanto+dos+P%C3%A1ssaros"
           target="_blank"
           rel="noopener noreferrer"
-          className="min-w-0 flex-1 sm:flex-none min-h-[40px] sm:min-h-[44px] flex flex-col justify-center text-left leading-tight cursor-pointer group/wa select-none active:scale-[0.98] transition-transform"
+          className="min-w-0 min-h-[40px] sm:min-h-[44px] flex flex-col justify-center text-left leading-tight cursor-pointer group/wa select-none active:scale-[0.98] transition-transform"
           title="Fazer reserva diretamente pelo WhatsApp"
         >
           <div className="flex items-center gap-1.5 mb-0.5 min-w-0">
@@ -79,17 +79,17 @@ export function FloatingBookingBar() {
         <div className="h-6 sm:h-7 w-px bg-white/15 shrink-0" aria-hidden="true" />
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          {/* WhatsApp Direct Concierge — Official WhatsApp Green */}
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          {/* WhatsApp Direct Concierge — Official WhatsApp Green, Optically Centered */}
           <a
             href="https://wa.me/5522981054265?text=Ol%C3%A1%2C+gostaria+de+consultar+disponibilidade+na+Pousada+Recanto+dos+P%C3%A1ssaros"
             target="_blank"
             rel="noopener noreferrer"
-            className="min-w-[40px] min-h-[40px] w-10 h-10 sm:min-w-[44px] sm:min-h-[44px] sm:w-11 sm:h-11 rounded-full bg-[#25D366] hover:bg-[#20BD5A] active:scale-95 text-white border border-white/25 shadow-[0_4px_18px_rgba(37,211,102,0.45)] hover:shadow-[0_6px_24px_rgba(37,211,102,0.65)] flex items-center justify-center transition-all group cursor-pointer"
+            className="min-w-[40px] min-h-[40px] w-10 h-10 sm:min-w-[44px] sm:min-h-[44px] sm:w-11 sm:h-11 rounded-full bg-[#25D366] hover:bg-[#20BD5A] active:scale-95 text-white border border-white/25 shadow-[0_4px_18px_rgba(37,211,102,0.45)] hover:shadow-[0_6px_24px_rgba(37,211,102,0.65)] flex items-center justify-center leading-none transition-all group cursor-pointer shrink-0"
             aria-label="Falar no WhatsApp"
             title="Tirar dúvidas no WhatsApp"
           >
-            <WhatsAppIcon className="w-[20px] h-[20px] sm:w-[22px] sm:h-[22px] text-white group-hover:scale-110 transition-all" />
+            <WhatsAppIcon className="w-[20px] h-[20px] sm:w-[22px] sm:h-[22px] block translate-x-[0.5px] -translate-y-[0.5px] text-white group-hover:scale-110 transition-all" />
           </a>
 
           {/* Reservar Agora Primary Button */}

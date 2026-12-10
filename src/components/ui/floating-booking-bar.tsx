@@ -69,7 +69,7 @@ export function FloatingBookingBar() {
           </div>
           <div className="flex items-baseline gap-1 whitespace-nowrap">
             <span className="text-[11px] sm:text-xs text-zinc-200 font-light">Reserve pelo</span>
-            <span className="text-[#E6C994] font-extrabold text-[13.5px] sm:text-[15px] tracking-tight font-serif">
+            <span className="text-white font-extrabold text-[13.5px] sm:text-[15px] tracking-tight font-serif">
               WhatsApp
             </span>
           </div>
@@ -80,16 +80,16 @@ export function FloatingBookingBar() {
 
         {/* Action Buttons */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          {/* WhatsApp Direct Concierge */}
+          {/* WhatsApp Direct Concierge — Official WhatsApp Green */}
           <a
             href="https://wa.me/5522981054265?text=Ol%C3%A1%2C+gostaria+de+consultar+disponibilidade+na+Pousada+Recanto+dos+P%C3%A1ssaros"
             target="_blank"
             rel="noopener noreferrer"
-            className="min-w-[40px] min-h-[40px] w-10 h-10 sm:min-w-[44px] sm:min-h-[44px] sm:w-11 sm:h-11 rounded-full bg-[#1B3B2B] hover:bg-[#234B37] active:scale-95 text-[#E6C994] hover:text-white border border-[#C29D59]/40 hover:border-[#C29D59]/80 shadow-[0_4px_16px_rgba(20,34,26,0.35)] flex items-center justify-center transition-all group cursor-pointer"
+            className="min-w-[40px] min-h-[40px] w-10 h-10 sm:min-w-[44px] sm:min-h-[44px] sm:w-11 sm:h-11 rounded-full bg-[#25D366] hover:bg-[#20BD5A] active:scale-95 text-white border border-white/25 shadow-[0_4px_18px_rgba(37,211,102,0.45)] hover:shadow-[0_6px_24px_rgba(37,211,102,0.65)] flex items-center justify-center transition-all group cursor-pointer"
             aria-label="Falar no WhatsApp"
             title="Tirar dúvidas no WhatsApp"
           >
-            <WhatsAppIcon className="w-[18px] h-[18px] sm:w-5 sm:h-5 text-[#E6C994] group-hover:text-white group-hover:scale-110 transition-all" />
+            <WhatsAppIcon className="w-[20px] h-[20px] sm:w-[22px] sm:h-[22px] text-white group-hover:scale-110 transition-all" />
           </a>
 
           {/* Reservar Agora Primary Button */}

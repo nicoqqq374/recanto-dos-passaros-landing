@@ -175,8 +175,8 @@ export function GlobalVideoBackground() {
           preload="auto"
           disablePictureInPicture
           disableRemotePlayback
-          className={`w-full h-full object-cover object-[50%_40%] transition-opacity duration-700 ${
-            isVideoLoaded ? "opacity-100" : "opacity-85"
+          className={`w-full h-full object-cover object-[50%_40%] brightness-[1.12] contrast-[1.04] saturate-[1.14] transition-opacity duration-700 ${
+            isVideoLoaded ? "opacity-100" : "opacity-90"
           }`}
           style={{
             transform: "translate3d(0,0,0)",
@@ -186,21 +186,21 @@ export function GlobalVideoBackground() {
         />
       </div>
 
-      {/* Cinematic Vignettes & Biophilic Depth Gradients for WCAG AAA text contrast */}
+      {/* Balanced Natural Forest Scrims: vivid waterfall clarity with clean text legibility */}
       {/* 1. Top gradient for navbar legibility */}
-      <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#050B07]/90 via-[#050B07]/60 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#09160F]/72 via-[#09160F]/35 to-transparent pointer-events-none" />
 
-      {/* 2. Global cinematic ambient tint */}
-      <div className="absolute inset-0 bg-[#050B07]/38 pointer-events-none" />
+      {/* 2. Soft organic forest veil (lets the waterfall water & greenery shine) */}
+      <div className="absolute inset-0 bg-[#09160F]/18 pointer-events-none" />
 
-      {/* 3. Radial vignette keeping the center vivid and corners focused */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_28%,#050B07_92%)] pointer-events-none" />
+      {/* 3. Gentle radial framing without crushing shadows */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(9,22,15,0.58)_100%)] pointer-events-none" />
 
       {/* 4. Bottom shadow for footer seamless blending */}
-      <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#050B07] via-[#050B07]/75 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#09160F]/85 via-[#09160F]/40 to-transparent pointer-events-none" />
 
-      {/* 5. Static biophilic mist tint */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(16,185,129,0.04),transparent_60%),radial-gradient(circle_at_80%_50%,rgba(6,182,212,0.04),transparent_60%)] pointer-events-none" />
+      {/* 5. Subtle biophilic mist glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(16,185,129,0.05),transparent_60%),radial-gradient(circle_at_80%_50%,rgba(194,157,89,0.04),transparent_60%)] pointer-events-none" />
     </div>
   );
 }

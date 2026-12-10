@@ -48,11 +48,11 @@ export default function Home() {
         {/* 1. Hero + Quick Booking Bar */}
         <Hero />
 
-        {/* 2. Interactive Experience Showcase (Rio, Café, Pet VIP, Lazer -> /experiencias) */}
-        <ExperienceBentoSection />
-
-        {/* 3. Café Colonial / Café da Roça Spotlight */}
+        {/* 2. Café Colonial / Café da Roça Spotlight */}
         <BreakfastSection />
+
+        {/* 3. Interactive Experience Showcase (Rio, Café, Pet VIP, Lazer -> /experiencias) */}
+        <ExperienceBentoSection />
 
         {/* 4. Chalés & Suítes (live date-aware pricing) */}
         <RoomsSection />

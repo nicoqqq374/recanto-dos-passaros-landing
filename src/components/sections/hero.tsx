@@ -9,10 +9,11 @@ import { motion } from "framer-motion";
 export function Hero() {
   return (
     <section className="relative min-h-[92dvh] flex flex-col justify-between pt-24 sm:pt-32 lg:pt-36 pb-20 sm:pb-28 lg:pb-32 px-4 sm:px-6 lg:px-8 bg-transparent overflow-visible">
-      {/* Background Subtle Gradient & Light safely confined to avoid horizontal scroll without clipping dropdowns */}
+      {/* Background Subtle Gradient & Directional Scrim behind left editorial text for crisp legibility over bright waterfall foam */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute top-0 right-0 w-[850px] h-[850px] bg-[radial-gradient(circle,rgba(194,157,89,0.15)_0%,transparent_70%)] -mr-48 -mt-32" />
-        <div className="absolute bottom-0 left-0 w-[750px] h-[750px] bg-[radial-gradient(circle,rgba(27,59,43,0.28)_0%,transparent_70%)] -ml-48 -mb-32" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#09160F]/72 via-[#09160F]/38 to-transparent lg:w-[72%]" />
+        <div className="absolute top-0 right-0 w-[850px] h-[850px] bg-[radial-gradient(circle,rgba(194,157,89,0.12)_0%,transparent_70%)] -mr-48 -mt-32" />
+        <div className="absolute bottom-0 left-0 w-[750px] h-[750px] bg-[radial-gradient(circle,rgba(27,59,43,0.24)_0%,transparent_70%)] -ml-48 -mb-32" />
       </div>
 
       <div className="max-w-7xl mx-auto w-full relative z-10 my-auto">
@@ -36,18 +37,18 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.08 }}
-              className="font-serif text-[clamp(2.1rem,4.5vw+0.85rem,4.25rem)] font-bold tracking-tight text-white leading-[1.08] drop-shadow-md"
+              className="font-serif text-[clamp(2.1rem,4.5vw+0.85rem,4.25rem)] font-bold tracking-tight text-white leading-[1.08] [text-shadow:0_3px_22px_rgba(0,0,0,0.65)]"
             >
               Onde o amor encontra calma, o rio dita o tempo e{" "}
               <span className="italic font-normal text-[#E6C994]">seu pet é família.</span>
             </motion.h1>
 
-            {/* Subhead capped at 62ch for optimal desktop & mobile legibility */}
+            {/* Subhead capped at 62ch for optimal desktop & mobile legibility over waterfall */}
             <motion.p
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.16 }}
-              className="text-[15px] sm:text-lg text-zinc-200 font-light leading-relaxed max-w-[62ch] drop-shadow-sm"
+              className="text-[15px] sm:text-lg text-white/95 font-normal leading-relaxed max-w-[62ch] [text-shadow:0_2px_14px_rgba(0,0,0,0.85)]"
             >
               Chalés privativos com varanda e rede na Mata Atlântica do Sana. O silêncio para viver a dois, o aroma inesquecível de café passado com bolo quentinho pela manhã e um rio cristalino de nascente correndo dentro do quintal.
             </motion.p>

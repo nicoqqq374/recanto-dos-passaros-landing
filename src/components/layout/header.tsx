@@ -122,17 +122,17 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Desktop Header Actions (Guaranteed 100% visible on all desktop viewports) */}
-        <div className="hidden sm:flex items-center gap-1.5 xl:gap-2.5 shrink-0 ml-auto">
-          {/* WhatsApp Direct — Luxury Editorial Palette */}
+        {/* Desktop Header Actions (lg+ only so it never duplicates mobile Reservar on 640-1023px viewports) */}
+        <div className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 shrink-0 ml-auto">
+          {/* WhatsApp Direct — Official WhatsApp Green Icon */}
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 xl:gap-2 min-h-[36px] xl:min-h-[40px] px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-semibold transition-all hover:scale-[1.02] active:scale-95 bg-white/10 hover:bg-[#1B3B2B] text-white border border-[#C29D59]/35 hover:border-[#C29D59]/70 shadow-xs cursor-pointer group whitespace-nowrap"
+            className="flex items-center gap-1.5 xl:gap-2 min-h-[36px] xl:min-h-[40px] px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-semibold transition-all hover:scale-[1.02] active:scale-95 bg-white/10 hover:bg-[#1B3B2B] text-white border border-[#C29D59]/35 hover:border-[#25D366]/70 shadow-xs cursor-pointer group whitespace-nowrap"
             aria-label="Falar no WhatsApp"
           >
-            <WhatsAppIcon className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#E6C994] group-hover:scale-110 transition-transform shrink-0" />
+            <WhatsAppIcon className="w-4 h-4 text-[#25D366] group-hover:scale-110 transition-transform shrink-0" />
             <span>WhatsApp</span>
           </a>
 

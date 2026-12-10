@@ -69,7 +69,7 @@ export function FloatingBookingBar() {
           </div>
           <div className="flex items-baseline gap-1 whitespace-nowrap">
             <span className="text-[11px] sm:text-xs text-zinc-200 font-light">Reserve pelo</span>
-            <span className="text-white font-extrabold text-[13.5px] sm:text-[15px] tracking-tight font-serif">
+            <span className="text-white font-bold text-[12.5px] sm:text-sm tracking-tight font-sans">
               WhatsApp
             </span>
           </div>

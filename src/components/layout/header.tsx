@@ -129,10 +129,10 @@ export function Header() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 xl:gap-2 min-h-[36px] xl:min-h-[40px] px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-semibold transition-all hover:scale-[1.02] active:scale-95 bg-white/10 hover:bg-[#1B3B2B] text-white border border-[#C29D59]/35 hover:border-[#25D366]/70 shadow-xs cursor-pointer group whitespace-nowrap"
+            className="flex items-center gap-1.5 xl:gap-2 min-h-[36px] xl:min-h-[40px] px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-semibold transition-all hover:scale-[1.02] active:scale-95 bg-[#25D366] hover:bg-[#20BD5A] text-white border border-white/20 shadow-[0_4px_16px_rgba(37,211,102,0.35)] cursor-pointer group whitespace-nowrap"
             aria-label="Falar no WhatsApp"
           >
-            <WhatsAppIcon className="w-4 h-4 text-[#25D366] group-hover:scale-110 transition-transform shrink-0" />
+            <WhatsAppIcon className="w-4 h-4 text-white group-hover:scale-110 transition-transform shrink-0" />
             <span>WhatsApp</span>
           </a>
 
@@ -232,9 +232,9 @@ export function Header() {
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2.5 min-h-[48px] py-3 px-4 rounded-xl bg-white/10 hover:bg-[#1B3B2B] text-white border border-[#C29D59]/40 font-semibold text-sm shadow-xs active:scale-[0.98] transition-all group"
+                    className="flex items-center justify-center gap-2.5 min-h-[48px] py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-white border border-white/20 font-semibold text-sm shadow-[0_4px_18px_rgba(37,211,102,0.35)] active:scale-[0.98] transition-all group"
                   >
-                    <WhatsAppIcon className="w-5 h-5 text-[#E6C994]" />
+                    <WhatsAppIcon className="w-5 h-5 text-white" />
                     <span>Falar no WhatsApp</span>
                   </a>
 

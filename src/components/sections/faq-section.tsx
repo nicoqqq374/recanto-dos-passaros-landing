@@ -278,9 +278,9 @@ export function FaqSection() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] px-3.5 py-2 -mr-2 rounded-xl text-xs sm:text-sm font-semibold text-[#E6C994] hover:text-white hover:bg-white/10 transition-colors inline-flex items-center gap-1.5 active:scale-95"
+                  className="min-h-[40px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#25D366] hover:bg-[#20BD5A] text-white shadow-[0_4px_14px_rgba(37,211,102,0.3)] transition-all inline-flex items-center gap-1.5 active:scale-95"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#E6C994]" />
+                  <MessageCircle className="w-4 h-4 text-white" />
                   <span>Falar no WhatsApp</span>
                 </a>
               </div>

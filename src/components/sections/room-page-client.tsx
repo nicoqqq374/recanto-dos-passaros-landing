@@ -188,9 +188,9 @@ export function RoomPageClient({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[46px] px-5 py-3 rounded-xl bg-[#1B3B2B]/80 hover:bg-[#1B3B2B] border border-[#C29D59]/40 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
+                className="w-full min-h-[46px] px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] border border-white/20 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(37,211,102,0.35)] transition-all"
               >
-                <WhatsAppIcon className="w-4 h-4 text-[#E6C994]" />
+                <WhatsAppIcon className="w-4 h-4 text-white" />
                 <span>Tirar dúvidas sobre este chalé no WhatsApp</span>
               </a>
             </div>

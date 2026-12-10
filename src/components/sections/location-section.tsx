@@ -334,9 +334,9 @@ export function LocationSection() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#1B3B2B] hover:bg-[#234B37] text-white border border-[#C29D59]/40 font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95 text-center"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white border border-white/20 font-semibold text-xs sm:text-sm shadow-[0_6px_20px_rgba(37,211,102,0.35)] transition-all active:scale-95 text-center"
               >
-                <WhatsAppIcon className="w-4 h-4 text-[#E6C994]" />
+                <WhatsAppIcon className="w-4 h-4 text-white" />
                 <span>Rota no WhatsApp</span>
               </a>
             </div>

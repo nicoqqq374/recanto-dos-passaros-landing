@@ -91,7 +91,7 @@ export function BookingSection() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 px-2">
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 glass-copy rounded-[2rem] p-5 sm:p-7">
           <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 border border-[#C29D59]/40 text-[#E6C994] text-xs font-semibold tracking-wider uppercase mb-3 shadow-xs backdrop-blur-md">
             <span>Seu Retiro Particular no Sana</span>
           </div>

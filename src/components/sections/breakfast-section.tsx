@@ -103,7 +103,7 @@ export function BreakfastSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-6 space-y-6 text-left"
+            className="lg:col-span-6 space-y-6 text-left glass-copy rounded-[2rem] p-5 sm:p-7"
           >
             {/* Header Badges */}
             <div className="flex flex-wrap items-center gap-2">

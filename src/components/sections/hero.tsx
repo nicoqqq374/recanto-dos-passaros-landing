@@ -21,7 +21,7 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
           
           {/* Left Column: Storytelling for Couples, Pets & Pure Relaxation */}
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left glass-copy rounded-[2rem] p-5 sm:p-7 lg:p-8">
             {/* Top Pill */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}

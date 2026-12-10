@@ -64,11 +64,11 @@ export function FloatingBookingBar() {
           <div className="flex items-center gap-1.5 mb-0.5 min-w-0">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C29D59] animate-pulse shrink-0" />
             <span className="text-[9.5px] sm:text-[10px] text-zinc-200 group-hover/wa:text-[#E6C994] font-semibold uppercase tracking-wider transition-colors truncate">
-              Atendimento Direto
+              Reserva Direta
             </span>
           </div>
           <div className="flex items-baseline gap-1 whitespace-nowrap">
-            <span className="text-[11px] sm:text-xs text-zinc-200 font-light">Reserve pelo</span>
+            <span className="text-[11px] sm:text-xs text-zinc-200 font-light">Pelo</span>
             <span className="text-white font-bold text-[12.5px] sm:text-sm tracking-tight font-sans">
               WhatsApp
             </span>

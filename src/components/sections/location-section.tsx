@@ -87,7 +87,7 @@ export function LocationSection() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-10 sm:mb-14 text-left">
+        <div className="max-w-3xl mb-10 sm:mb-14 text-left glass-copy rounded-[2rem] p-5 sm:p-7">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#C29D59]/40 text-[#E6C994] text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4 shadow-sm backdrop-blur-md">
             <MapPin className="w-3.5 h-3.5 text-[#C29D59]" />
             <span>Localização Oficial no Google Maps • Sana, RJ</span>

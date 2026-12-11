@@ -93,7 +93,7 @@ export function RulesSection() {
     {
       icon: CreditCard,
       label: "Formas de Pagamento",
-      value: "50% via Pix na reserva · restante em cartão ou dinheiro no check-in",
+      value: "50% via Pix na reserva · restante em cartão ou dinheiro no check-in (10% de acréscimo)",
       subvalue:
         "Cartões: Visa, MasterCard, Elo, Hipercard, Amex, Diners e Dinheiro.",
       badge: "Flexível & Seguro",

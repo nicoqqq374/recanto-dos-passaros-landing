@@ -291,7 +291,7 @@ export function RoomsSection() {
                 <div className="text-left">
                   <span className="block text-sm font-bold text-white">Restante em Cartão ou Dinheiro</span>
                   <span className="block text-xs text-zinc-300 mt-0.5 leading-relaxed">
-                    Os outros 50% são pagos tranquilamente no check-in.
+                    Os outros 50% são pagos tranquilamente no check-in (10% de acréscimo).
                   </span>
                 </div>
               </div>

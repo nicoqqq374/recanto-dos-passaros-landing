@@ -40,15 +40,18 @@ export const metadata: Metadata = {
     "Reserva direta Recanto dos Pássaros",
     "Hospedagem ecoturismo Macaé"
   ],
-  authors: [{ name: "Pousada Recanto dos Pássaros", url: "https://simplereservasapp.darionicoq.workers.dev/recanto-dos-passaros" }],
+  authors: [{ name: "Pousada Recanto dos Pássaros", url: "https://pousadarecantosana.com.br" }],
   creator: "Pousada Recanto dos Pássaros",
   publisher: "Pousada Recanto dos Pássaros",
   category: "travel",
-  metadataBase: new URL("https://simplereservasapp.darionicoq.workers.dev"),
+  metadataBase: new URL("https://pousadarecantosana.com.br"),
+  alternates: {
+    canonical: "https://pousadarecantosana.com.br",
+  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "https://simplereservasapp.darionicoq.workers.dev/recanto-dos-passaros",
+    url: "https://pousadarecantosana.com.br",
     title: "Pousada Recanto dos Pássaros | Chalés, Rio Privativo e Descanso no Sana RJ",
     description:
       "Chalés de charme com varanda e rede, rio cristalino na propriedade, deck solário à beira d'água, café da manhã farto da roça e acolhimento 100% Pet Friendly. Garanta a melhor tarifa direta.",

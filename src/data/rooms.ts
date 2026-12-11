@@ -28,6 +28,21 @@ export interface Room {
   badge?: string;
 }
 
+export function slugifyRoomName(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\bchalet\b/g, 'chale')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function findRoomBySlug(rooms: Room[], slug: string): Room | undefined {
+  const normalized = slugifyRoomName(decodeURIComponent(slug));
+  return rooms.find((room) => slugifyRoomName(room.name) === normalized || room.id === slug);
+}
+
 export const ROOMS_DATA: Room[] = [
   {
     id: '361b8cbf-0882-40af-8622-4a166372d172',

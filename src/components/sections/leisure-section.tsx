@@ -123,7 +123,7 @@ export function LeisureSection() {
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 lg:mb-20 space-y-4">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 lg:mb-20 space-y-4 glass-copy rounded-[2rem] p-5 sm:p-7">
           <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 border border-[#C29D59]/40 text-[#E6C994] text-xs font-semibold uppercase tracking-wider backdrop-blur-md shadow-xs">
             <span>Lazer, Natureza & Serviços Exclusivos</span>
           </div>
@@ -298,7 +298,7 @@ export function LeisureSection() {
                       href={adv.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-white/[0.08] hover:bg-[#C29D59] hover:text-[#050B07] text-[#E6C994] font-semibold text-xs border border-[#C29D59]/40 transition-all duration-300 shadow-sm"
+                      className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white font-semibold text-xs border border-white/20 transition-all duration-300 shadow-[0_4px_16px_rgba(37,211,102,0.3)]"
                     >
                       <span>Consultar & Agendar</span>
                       <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -339,7 +339,7 @@ export function LeisureSection() {
               href={WHATSAPP_DAYUSE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-full bg-[#C29D59] hover:bg-[#D4AF67] active:bg-[#B38C48] text-[#14221A] font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
+              className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white font-bold text-xs sm:text-sm shadow-[0_6px_20px_rgba(37,211,102,0.35)] border border-white/20 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
             >
               <span>Consultar Day Use</span>
               <ArrowRight className="w-4 h-4 text-[#14221A]" />

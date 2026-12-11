@@ -95,7 +95,7 @@ export function PetVipSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="lg:col-span-6 space-y-6 text-left order-1 lg:order-2"
+            className="lg:col-span-6 space-y-6 text-left order-1 lg:order-2 glass-copy rounded-[2rem] p-5 sm:p-7"
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#C29D59]/40 text-[#E6C994] text-xs font-semibold uppercase tracking-wider backdrop-blur-md shadow-xs">
               <Heart className="w-3.5 h-3.5 text-[#E6C994]" />

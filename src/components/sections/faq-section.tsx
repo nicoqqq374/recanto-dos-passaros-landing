@@ -117,7 +117,7 @@ export function FaqSection() {
       tag: "Melhor Tarifa Garantida",
       question: "Como funciona a reserva online no site oficial da pousada?",
       answer:
-        "Você reserva em tempo real pelo nosso motor de reservas Simple Reservas integrado, com visualização de datas livres no calendário ao vivo, pagamento seguro via Pix com confirmação instantânea ou cartão de crédito, garantindo a melhor tarifa oficial direta sem intermediários.",
+        "Você reserva em tempo real pelo nosso motor de reservas Simple Reservas integrado, com visualização de datas livres no calendário ao vivo. Para confirmar a reserva, o pagamento é de 50% via Pix e o restante (50%) no check-in em cartão ou dinheiro — garantindo a melhor tarifa oficial direta sem intermediários.",
     },
   ];
 
@@ -179,7 +179,7 @@ export function FaqSection() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[960px] h-[960px] bg-[radial-gradient(circle,rgba(194,157,89,0.1)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-6 text-left">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-6 text-left glass-copy rounded-[2rem] p-5 sm:p-7">
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#C29D59]/40 text-[#E6C994] text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4 shadow-xs backdrop-blur-md">
               <HelpCircle className="w-3.5 h-3.5 text-[#C29D59]" />
@@ -278,9 +278,9 @@ export function FaqSection() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] px-3.5 py-2 -mr-2 rounded-xl text-xs sm:text-sm font-semibold text-[#E6C994] hover:text-white hover:bg-white/10 transition-colors inline-flex items-center gap-1.5 active:scale-95"
+                  className="min-h-[40px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#25D366] hover:bg-[#20BD5A] text-white shadow-[0_4px_14px_rgba(37,211,102,0.3)] transition-all inline-flex items-center gap-1.5 active:scale-95"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#E6C994]" />
+                  <MessageCircle className="w-4 h-4 text-white" />
                   <span>Falar no WhatsApp</span>
                 </a>
               </div>

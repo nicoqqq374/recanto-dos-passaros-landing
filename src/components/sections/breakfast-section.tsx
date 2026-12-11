@@ -1,11 +1,56 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Coffee, Clock, Sparkles, Utensils, Star, ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+
+const BREAKFAST_PHOTOS = [
+  {
+    src: "/recanto/cafe-real-1.jpg",
+    alt: "Bolos caseiros de doce de leite e chocolate com frutas frescas no café da manhã",
+  },
+  {
+    src: "/recanto/cafe-real-2.jpg",
+    alt: "Mesa farta de café colonial com bolos caseiros, frutas e panelas de barro",
+  },
+  {
+    src: "/recanto/cafe-real-3.jpg",
+    alt: "Buffet colonial completo com pão de queijo, ovos mexidos, frios e milho verde",
+  },
+  {
+    src: "/recanto/cafe-real-4.jpg",
+    alt: "Bolos artesanais saindo quentinhos com frutas tropicais e sucos naturais",
+  },
+  {
+    src: "/recanto/cafe-real-5.jpg",
+    alt: "Pudim de leite condensado caseiro, broas, frutas e bolos da roça",
+  },
+  {
+    src: "/recanto/cafe-real-6.jpg",
+    alt: "Bolo de limão artesanal e buffet completo cercado pelo jardim da pousada",
+  },
+  {
+    src: "/recanto/cafe-roca-buffet.jpg",
+    alt: "Buffet completo de café da manhã colonial na Pousada Recanto dos Pássaros no Sana",
+  },
+];
 
 export function BreakfastSection() {
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    const timer = window.setInterval(() => {
+      setPhotoIndex((prev) => (prev + 1) % BREAKFAST_PHOTOS.length);
+    }, 2000);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
   const highlights = [
     {
       icon: Coffee,
@@ -58,7 +103,7 @@ export function BreakfastSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-6 space-y-6 text-left"
+            className="lg:col-span-6 space-y-6 text-left glass-copy rounded-[2rem] p-5 sm:p-7"
           >
             {/* Header Badges */}
             <div className="flex flex-wrap items-center gap-2">
@@ -134,24 +179,55 @@ export function BreakfastSection() {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="lg:col-span-6 relative flex flex-col"
           >
-            {/* Main Picture Frame — Beautifully proportioned to show the full buffet without cutoffs */}
-            <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden aspect-[4/5] sm:aspect-[4/5] w-full min-h-[420px] sm:min-h-[540px] shadow-[0_25px_60px_rgba(0,0,0,0.65)] border-2 border-white/20 group bg-black/40">
-              <Image
-                src="/recanto/cafe-roca-buffet.jpg"
-                alt="Buffet completo de café da manhã colonial na Pousada Recanto dos Pássaros no Sana"
-                fill
-                className="object-cover object-top sm:object-center group-hover:scale-105 transition-transform duration-700"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
-              />
-              {/* Subtle ambient lighting vignette that leaves the food crisp and bright */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
+            {/* Main Picture Frame — Auto-advancing every 2s with subtle Ken Burns motion */}
+            <div
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden aspect-[4/5] sm:aspect-[4/5] w-full min-h-[420px] sm:min-h-[540px] shadow-[0_25px_60px_rgba(0,0,0,0.65)] border-2 border-white/20 group bg-black/40"
+            >
+              <AnimatePresence mode="sync">
+                <motion.div
+                  key={BREAKFAST_PHOTOS[photoIndex].src}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={BREAKFAST_PHOTOS[photoIndex].src}
+                    alt={BREAKFAST_PHOTOS[photoIndex].alt}
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    priority={photoIndex === 0}
+                  />
+                </motion.div>
+              </AnimatePresence>
 
-              {/* Top Pill: Included in all stays */}
-              <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-10">
+              {/* Subtle ambient lighting vignette that leaves the food crisp and bright */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none z-[1]" />
+
+              {/* Top Pill + Interactive Slide Dots */}
+              <div className="absolute top-3.5 left-3.5 right-3.5 sm:top-4 sm:left-4 sm:right-4 z-10 flex items-center justify-between gap-2">
                 <span className="px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#0A140F]/90 text-[#E6C994] border border-[#C29D59]/45 shadow-lg backdrop-blur-md">
                   Incluso em Todas as Diárias
                 </span>
+                <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#0A140F]/75 border border-white/15 backdrop-blur-md">
+                  {BREAKFAST_PHOTOS.map((item, idx) => (
+                    <button
+                      key={item.src}
+                      type="button"
+                      onClick={() => setPhotoIndex(idx)}
+                      aria-label={`Ver foto ${idx + 1} do café da manhã`}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        idx === photoIndex
+                          ? "w-4 bg-[#E6C994]"
+                          : "w-1.5 bg-white/40 hover:bg-white/70"
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
 
               {/* Desktop Floating Sensory Quote (inside photo on sm+) */}

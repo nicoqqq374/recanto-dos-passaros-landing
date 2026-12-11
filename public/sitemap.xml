@@ -1,64 +1,43 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sanaviewhostel.com.br/</loc>
-    <lastmod>2026-10-02</lastmod>
-    <changefreq>daily</changefreq>
+    <loc>https://pousadarecantosana.com.br/</loc>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://sanaviewhostel.com.br/sana-mata-atlantica-cachoeira.jpg</image:loc>
-      <image:title>Sana View Hostel - Refúgio Ecológico 16+ nas montanhas do Sana Macaé</image:title>
-      <image:caption>Cachoeira cristalina e natureza preservada da Mata Atlântica no Sana View Hostel</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://sanaviewhostel.com.br/rooms/cabana-floresta-1.jpg</image:loc>
-      <image:title>Cabana Floresta - Teto de Vidro &amp; Estrelas</image:title>
-      <image:caption>Cabana rústica integrada à natureza com deck panorâmico nas montanhas do Sana</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://sanaviewhostel.com.br/rooms/cabaninha-1.jpg</image:loc>
-      <image:title>Cabaninha - Micro-Cabana Charmosa</image:title>
-      <image:caption>Micro-cabana rústica em bioconstrução com cama de casal e deck de madeira</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://sanaviewhostel.com.br/rooms/kombi-selvagem-1.jpg</image:loc>
-      <image:title>Kombi na Natureza Selvagem - Experiência Glamping</image:title>
-      <image:caption>Hospedagem campervan retrô com vista cinematográfica do pôr do sol no Sana</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://sanaviewhostel.com.br/rooms/compartilhado-1.jpg</image:loc>
-      <image:title>Quarto Compartilhado Panorâmico</image:title>
-      <image:caption>Dormitório amplo com beliches de madeira maciça e janelão de vidro panorâmico</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://sanaviewhostel.com.br/rooms/suite-samadhi-1.jpg</image:loc>
-      <image:title>Suíte Samadhi - Suíte Master com Banheiro na Rocha Viva</image:title>
-      <image:caption>Suíte com cama confortável, varanda privativa e banheiro esculpido na rocha</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://sanaviewhostel.com.br/rooms/suite-chale-2.jpg</image:loc>
-      <image:title>Suíte Chalé com Vista Panorâmica</image:title>
-      <image:caption>Chalé privativo independente rodeado por jardim tropical e helicônias no Sana</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://sanaviewhostel.com.br/rooms/suite-savasana-1.jpg</image:loc>
-      <image:title>Suíte Savasana - Relaxamento Zen</image:title>
-      <image:caption>Chalé privativo aconchegante com varanda de rede e banheiro rústico na rocha viva</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://sanaviewhostel.com.br/experience/bar-na-arvore-1.jpg</image:loc>
-      <image:title>Bar na Árvore - Drinques artesanais e vista das montanhas</image:title>
-      <image:caption>Bar na árvore exclusivo com coquetelaria autoral no Sana View</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://sanaviewhostel.com.br/experience/cachoeira-1.jpg</image:loc>
-      <image:title>Cachoeiras e Piscinas Naturais Privativas</image:title>
-      <image:caption>Acesso direto a rios de águas cristalinas na serra do Sana</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://sanaviewhostel.com.br/experience/fogueira-1.jpg</image:loc>
-      <image:title>Fogueira sob as Estrelas no Sana View Hostel</image:title>
-      <image:caption>Noites serenas ao redor do fogo com céu estrelado nas montanhas do Sana</image:caption>
-    </image:image>
+  </url>
+  <url>
+    <loc>https://pousadarecantosana.com.br/experiencias</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pousadarecantosana.com.br/reservar</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pousadarecantosana.com.br/chales/chale-de-1-dormitorio</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://pousadarecantosana.com.br/chales/quarto-familia-com-vista-para-o-jardim</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://pousadarecantosana.com.br/chales/suite-familiar-com-varanda</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://pousadarecantosana.com.br/chales/suite-junior-com-varanda</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://pousadarecantosana.com.br/chales/suite-junior-com-vista-do-jardim</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>

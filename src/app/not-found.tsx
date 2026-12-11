@@ -79,9 +79,9 @@ export default function NotFound() {
             href="https://wa.me/5522981054265?text=Ol%C3%A1%2C%20estava%20navegando%20no%20site%20da%20Pousada%20Recanto%20dos%20P%C3%A1ssaros%20e%20preciso%20de%20ajuda."
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#F3EEE6] border border-[#14221A]/10 text-[#14221A] font-semibold text-sm transition-all shadow-sm active:scale-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20BD5A] border border-white/20 text-white font-semibold text-sm transition-all shadow-[0_6px_20px_rgba(37,211,102,0.35)] active:scale-95"
           >
-            <MessageCircle className="w-4 h-4 text-[#1B3B2B]" />
+            <MessageCircle className="w-4 h-4 text-white" />
             <span>Falar no WhatsApp</span>
           </a>
         </div>

@@ -61,7 +61,7 @@ export function RiverSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.65, delay: 0.1 }}
-            className="lg:col-span-6 space-y-5 sm:space-y-6 text-left"
+            className="lg:col-span-6 space-y-5 sm:space-y-6 text-left glass-copy rounded-[2rem] p-5 sm:p-7"
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/55 border border-[#C29D59]/40 text-[#E6C994] text-xs font-semibold uppercase tracking-wider backdrop-blur-xl shadow-lg">
               <Waves className="w-3.5 h-3.5 text-[#C29D59]" />

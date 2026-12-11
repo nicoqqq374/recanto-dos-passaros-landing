@@ -33,39 +33,33 @@ export function Header() {
 
   const navLinks = [
     {
-      href: "#cafe",
-      shortLabel: "Café Colonial",
-      fullLabel: "Café Colonial",
-      visibility: "flex",
-    },
-    {
-      href: "#chales",
+      href: "/#chales",
       shortLabel: "Chalés",
       fullLabel: "Chalés & Suítes",
       visibility: "flex",
     },
     {
-      href: "#rio",
-      shortLabel: "Rio & Piscinas",
-      fullLabel: "O Rio & Piscinas",
+      href: "/experiencias",
+      shortLabel: "Experiências",
+      fullLabel: "Experiências & Rio",
       visibility: "flex",
     },
     {
-      href: "#lazer",
-      shortLabel: "Lazer",
-      fullLabel: "Lazer & Day Use",
+      href: "/#avaliacoes",
+      shortLabel: "Avaliações",
+      fullLabel: "Avaliações 9.1",
+      visibility: "flex",
+    },
+    {
+      href: "/#localizacao",
+      shortLabel: "Localização",
+      fullLabel: "Como Chegar",
       visibility: "hidden xl:flex",
     },
     {
-      href: "#pet-friendly",
-      shortLabel: "Pet Friendly",
-      fullLabel: "Pet Friendly",
-      visibility: "hidden min-[1500px]:flex",
-    },
-    {
-      href: "#avaliacoes",
-      shortLabel: "Avaliações",
-      fullLabel: "Avaliações 9.1",
+      href: "/reservar",
+      shortLabel: "Tarifas",
+      fullLabel: "Reserva Direta",
       visibility: "flex",
     },
   ];
@@ -85,7 +79,7 @@ export function Header() {
         
         {/* Brand Logo & Wordmark (Fluid scaling with min-w-0 to guarantee mobile buttons never overflow) */}
         <Link
-          href="#"
+          href="/"
           className="flex items-center gap-1.5 sm:gap-2.5 group shrink min-w-0 select-none rounded-xl py-0.5"
         >
           <div className="relative w-8 h-8 sm:w-11 sm:h-11 shrink-0 aspect-square overflow-hidden rounded-full shadow-xs group-hover:scale-105 transition-transform duration-300">
@@ -128,17 +122,17 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Desktop Header Actions (Guaranteed 100% visible on all desktop viewports) */}
-        <div className="hidden sm:flex items-center gap-1.5 xl:gap-2.5 shrink-0 ml-auto">
-          {/* WhatsApp Direct — Luxury Editorial Palette */}
+        {/* Desktop Header Actions (lg+ only so it never duplicates mobile Reservar on 640-1023px viewports) */}
+        <div className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 shrink-0 ml-auto">
+          {/* WhatsApp Direct — Official WhatsApp Green Icon */}
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 xl:gap-2 min-h-[36px] xl:min-h-[40px] px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-semibold transition-all hover:scale-[1.02] active:scale-95 bg-white/10 hover:bg-[#1B3B2B] text-white border border-[#C29D59]/35 hover:border-[#C29D59]/70 shadow-xs cursor-pointer group whitespace-nowrap"
+            className="flex items-center gap-1.5 xl:gap-2 min-h-[36px] xl:min-h-[40px] px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs xl:text-sm font-semibold transition-all hover:scale-[1.02] active:scale-95 bg-[#25D366] hover:bg-[#20BD5A] text-white border border-white/20 shadow-[0_4px_16px_rgba(37,211,102,0.35)] cursor-pointer group whitespace-nowrap"
             aria-label="Falar no WhatsApp"
           >
-            <WhatsAppIcon className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#E6C994] group-hover:scale-110 transition-transform shrink-0" />
+            <WhatsAppIcon className="w-4 h-4 text-white group-hover:scale-110 transition-transform shrink-0" />
             <span>WhatsApp</span>
           </a>
 
@@ -238,9 +232,9 @@ export function Header() {
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2.5 min-h-[48px] py-3 px-4 rounded-xl bg-white/10 hover:bg-[#1B3B2B] text-white border border-[#C29D59]/40 font-semibold text-sm shadow-xs active:scale-[0.98] transition-all group"
+                    className="flex items-center justify-center gap-2.5 min-h-[48px] py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-white border border-white/20 font-semibold text-sm shadow-[0_4px_18px_rgba(37,211,102,0.35)] active:scale-[0.98] transition-all group"
                   >
-                    <WhatsAppIcon className="w-5 h-5 text-[#E6C994]" />
+                    <WhatsAppIcon className="w-5 h-5 text-white" />
                     <span>Falar no WhatsApp</span>
                   </a>
 

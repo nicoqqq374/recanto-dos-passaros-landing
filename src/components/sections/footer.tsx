@@ -11,14 +11,14 @@ export function Footer() {
     "https://wa.me/5522981054265?text=Ol%C3%A1%2C+gostaria+de+informa%C3%A7%C3%B5es+sobre+reservas+na+Pousada+Recanto+dos+P%C3%A1ssaros";
 
   const footerLinks = [
-    { href: "#chales", label: "Chalés & Suítes" },
-    { href: "#rio", label: "Rio & Piscinas" },
-    { href: "#lazer", label: "Lazer & Day Use" },
-    { href: "#cafe", label: "Café Colonial" },
-    { href: "#pet-friendly", label: "Pet Friendly VIP" },
-    { href: "#galeria", label: "Galeria de Fotos" },
-    { href: "#avaliacoes", label: "Avaliações 9.1" },
-    { href: "#localizacao", label: "Como Chegar" },
+    { href: "/#chales", label: "Chalés & Suítes" },
+    { href: "/experiencias", label: "Experiências & Rio" },
+    { href: "/experiencias#cafe", label: "Café Colonial" },
+    { href: "/experiencias#pet-friendly", label: "Pet Friendly VIP" },
+    { href: "/experiencias#galeria", label: "Galeria de Fotos" },
+    { href: "/#avaliacoes", label: "Avaliações 9.1" },
+    { href: "/#localizacao", label: "Como Chegar" },
+    { href: "/reservar", label: "Reserva Direta" },
   ];
 
   return (
@@ -125,9 +125,9 @@ export function Footer() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#1B3B2B] hover:bg-[#234B37] text-white font-semibold text-xs inline-flex items-center gap-2 border border-[#C29D59]/40 hover:border-[#C29D59]/70 transition-all active:scale-95 shadow-sm group"
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-white font-semibold text-xs inline-flex items-center gap-2 border border-white/20 shadow-[0_4px_16px_rgba(37,211,102,0.35)] hover:shadow-[0_6px_22px_rgba(37,211,102,0.55)] transition-all active:scale-95 group"
                 >
-                  <WhatsAppIcon className="w-3.5 h-3.5 text-[#E6C994] group-hover:scale-105 transition-transform" />
+                  <WhatsAppIcon className="w-4 h-4 text-white group-hover:scale-105 transition-transform" />
                   <span>Falar no WhatsApp</span>
                 </a>
               </div>

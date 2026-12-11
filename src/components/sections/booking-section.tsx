@@ -91,7 +91,7 @@ export function BookingSection() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 px-2">
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 glass-copy rounded-[2rem] p-5 sm:p-7">
           <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 border border-[#C29D59]/40 text-[#E6C994] text-xs font-semibold tracking-wider uppercase mb-3 shadow-xs backdrop-blur-md">
             <span>Seu Retiro Particular no Sana</span>
           </div>
@@ -224,10 +224,10 @@ export function BookingSection() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#1B3B2B] hover:bg-[#234B37] text-white border border-[#C29D59]/45 hover:border-[#C29D59]/80 transition-all font-semibold group active:scale-95 shadow-[0_10px_25px_rgba(20,34,26,0.3)]"
+            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white border border-white/20 transition-all font-semibold group active:scale-95 shadow-[0_10px_25px_rgba(37,211,102,0.35)]"
             title="Falar com a recepção no WhatsApp"
           >
-            <WhatsAppIcon className="w-4 h-4 text-[#E6C994] group-hover:scale-110 transition-transform" />
+            <WhatsAppIcon className="w-4 h-4 text-white group-hover:scale-110 transition-transform" />
             <span>Atendimento Concierge no WhatsApp</span>
           </a>
         </div>

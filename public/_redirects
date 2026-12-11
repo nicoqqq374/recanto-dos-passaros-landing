@@ -3,6 +3,11 @@
 # Pousada Recanto dos Pássaros (Sana, Macaé RJ)
 # ==============================================================================
 
+# Acesso Administrativo do Proprietário (Simple Reservas SaaS)
+/admin                 https://simplereservasapp.darionicoq.workers.dev/login  302
+/admin/*               https://simplereservasapp.darionicoq.workers.dev/login  302
+/painel                https://simplereservasapp.darionicoq.workers.dev/login  302
+
 # Redirecionamento de URLs e âncoras para preservar navegação e SEO
 /index.php/chales      /#chales         301
 /chales                /#chales         301

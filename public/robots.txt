@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /painel
 
 Sitemap: https://pousadarecantosana.com.br/sitemap.xml
